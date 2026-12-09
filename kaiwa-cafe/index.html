@@ -192,8 +192,8 @@ h2.sec{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(-
     <p class="intro-text">Five people are waiting at the café. Before you sit down, fill in your <b>めいし (meishi)</b>, your business card. Everyone will ask about it, so your answers need to match it.</p>
     <div class="meishi" id="card-preview"></div>
     <div class="setup-panel">
-      <div class="field"><label for="in-name">Your name <span class="ja">なまえ</span></label><input id="in-name" maxlength="16" value="Alex" autocomplete="off"></div>
-      <div class="field"><label for="in-age">Your age <span class="ja">なんさい？</span></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="in-age" type="number" min="1" max="99" value="25" inputmode="numeric" style="max-width:110px"><span id="age-read"></span></div></div>
+      <div class="field"><label for="in-name">Your name <span class="ja">なまえ</span></label><input id="in-name" maxlength="16" value="Ai" autocomplete="off"></div>
+      <div class="field"><label for="in-age">Your age <span class="ja">なんさい？</span></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="in-age" type="number" min="1" max="99" value="7" inputmode="numeric" style="max-width:110px"><span id="age-read"></span></div></div>
       <div class="field"><div class="flabel">Where you're from <span class="ja">どこから？</span></div><div class="chips" id="ch-country"></div></div>
       <div class="field"><div class="flabel">Your hobby <span class="ja">しゅみ</span></div><div class="chips" id="ch-hobby"></div></div>
       <div class="field"><div class="flabel">Favorite color <span class="ja">すきな いろ</span></div><div class="chips" id="ch-color"></div></div>
@@ -237,7 +237,7 @@ const NPCS=[
  {ja:'ゆき',ro:'Yuki',role:'Classmate',topic:'Greetings · names · where you’re from',bg:'#F4B6C2',hair:'long'},
  {ja:'はると',ro:'Haruto',role:'Café regular',topic:'Hobbies',bg:'#A8D5BA',hair:'spiky'},
  {ja:'あおい',ro:'Aoi',role:'Art student',topic:'Colors',bg:'#B9C7F0',hair:'bob'},
- {ja:'あいちゃん',ro:'Ai-chan',role:'Yuki’s little sister',topic:'Age',bg:'#FFC9A8',hair:'pigtails'},
+ {ja:'はなちゃん',ro:'Hana-chan',role:'Yuki’s little sister',topic:'Age',bg:'#FFC9A8',hair:'pigtails'},
  {ja:'たなか せんせい',ro:'Tanaka-sensei',role:'Teacher',topic:'Everything together',bg:'#F2D492',hair:'sensei'}];
 
 const $=s=>document.querySelector(s);
@@ -312,7 +312,7 @@ function avatar(n,size){
 }
 
 /* ---------- profile / setup ---------- */
-let S={name:'Alex',age:25,c:2,h:2,k:1,score:0,conv:0,stars:[],facts:[],mistakes:0,firstTries:0,turns:0};
+let S={name:'Ai',age:7,c:1,h:0,k:4,score:0,conv:0,stars:[],facts:[],mistakes:0,firstTries:0,turns:0};
 const AU=['','いっ','に','さん','よん','ご','ろく','なな','はっ','きゅう'],AUR=['','is','ni','san','yon','go','roku','nana','has','kyuu'];
 const AT=['','じゅう','にじゅう','さんじゅう','よんじゅう','ごじゅう','ろくじゅう','ななじゅう','はちじゅう','きゅうじゅう'],ATR=['','juu','nijuu','sanjuu','yonjuu','gojuu','rokujuu','nanajuu','hachijuu','kyuujuu'];
 function ageWord(n){
@@ -441,15 +441,15 @@ const SCRIPTS=[
    {t:'npc',line:L('へえ、 いいですね！','Hee, ii desu ne!','Oh, that’s nice!',['aoi/hee'])},
    {t:'quiz',color:true,q:'Quick check: what color does Aoi like?',opts:shuffle([right(f.k),...others(COLORS,[f.k],3).map(x=>wrong(x))])}];
  },
- // Ai-chan, Yuki's little sister, 7 years old
+ // Hana-chan, Yuki's little sister, 7 years old
  (p,f,known)=>{const oa=p.age>=10?p.age-3:p.age+3;const oaw=ageWord(oa);return[
   ...(known?knownOpen(NPCS[3],'ai',p,false):[
-   {t:'npc',line:L('こんにちは！ あい です。','Konnichiwa! Ai desu.','Hi! I’m Ai.',['ai/greet']),note:{ja:'ちゃん',txt:'is used instead of さん for young children, so you call her あいちゃん.'}},
-   {t:'choose',q:'Ai-chan says hi. Introduce yourself:',opts:[right(L(`はじめまして。 ${p.name} です。`,`Hajimemashite. ${p.name} desu.`,`Nice to meet you. I’m ${p.name}.`,['tanaka/m_hajime','~','tanaka/m_desu'])),
+   {t:'npc',line:L('こんにちは！ はな です。','Konnichiwa! Hana desu.','Hi! I’m Hana.',['ai/greet_hana']),note:{ja:'ちゃん',txt:'is used instead of さん for young children, so you call her はなちゃん.'}},
+   {t:'choose',q:'Hana-chan says hi. Introduce yourself:',opts:[right(L(`はじめまして。 ${p.name} です。`,`Hajimemashite. ${p.name} desu.`,`Nice to meet you. I’m ${p.name}.`,['tanaka/m_hajime','~','tanaka/m_desu'])),
      wrong(L(`はじめまして。 ${p.name}ちゃん です。`,`Hajimemashite. ${p.name}-chan desu.`,`Nice to meet you. I’m little ${p.name}.`),'Never add ちゃん or さん to your own name.'),
      W.oyasumi()]}]),
   {t:'npc',line:L('なんさい ですか？','Nansai desu ka?','How old are you?',['ai/nansai']),note:{ja:'なんさい',txt:'means “how old”. なん (what) + さい (years old).'}},
-  {t:'choose',q:'Tell Ai-chan your age:',opts:[right(M.age(p)),
+  {t:'choose',q:'Tell Hana-chan your age:',opts:[right(M.age(p)),
     wrong(L(`${oaw.ja} です。`,`${cap(oaw.ro)} desu.`,`I’m ${oa} years old.`),`Good grammar, but your meishi says you’re ${p.age} (${p.a.ja}).`),
     wrong(L(`${p.a.ja} から きました。`,`${cap(p.a.ro)} kara kimashita.`,`I came from ${p.age} years old.`),'から きました is for places. For your age, use [age] です.')]},
   {t:'npc',line:L('わたしは ななさい です！','Watashi wa nanasai desu!','I’m seven!',['ai/me7']),note:{ja:'ななさい',txt:'is 7 years old. Some numbers change sound before さい: いっさい (1), はっさい (8), じゅっさい (10).'}},
@@ -460,7 +460,7 @@ const SCRIPTS=[
   {t:'npc',line:L('またね！','Mata ne!','See you!',['ai/matane']),note:{ja:'またね',txt:'is a casual “see you!”. Use it with friends and children.'}},
   {t:'choose',q:'Say goodbye:',opts:[right(M.matane()),W.itadaki(),
     wrong(L('はじめまして。','Hajimemashite.','Nice to meet you.'),'はじめまして is for meeting someone, not for leaving.')]},
-  {t:'quiz',q:'Quick check: how old is Ai-chan?',opts:shuffle([right({ja:'ななさい',ro:'nanasai',en:'7'}),wrong({ja:'はっさい',ro:'hassai',en:'8'}),wrong({ja:'ごさい',ro:'gosai',en:'5'})])}
+  {t:'quiz',q:'Quick check: how old is Hana-chan?',opts:shuffle([right({ja:'ななさい',ro:'nanasai',en:'7'}),wrong({ja:'はっさい',ro:'hassai',en:'8'}),wrong({ja:'ごさい',ro:'gosai',en:'5'})])}
  ]},
  // Tanaka-sensei: your teacher, so always someone you know
  (p,f)=>{const ok=others(COLORS,[p.k],1)[0];return[
