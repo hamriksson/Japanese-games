@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>にほんご あそび · Japanese Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#3b2f2a; --paper:#fff8ef; --red:#e2543f; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink);
+    font-family:"Nunito","Zen Maru Gothic",system-ui,sans-serif;
+    background-image:radial-gradient(circle at 1px 1px, #f0dcc6 1.5px, transparent 0);
+    background-size:22px 22px; }
+  main { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+  header { text-align:center; margin-bottom:36px; }
+  .sun { width:64px; height:64px; border-radius:50%; background:var(--red); margin:0 auto 18px; }
+  h1 { font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:clamp(2rem,6vw,3rem); margin:0; letter-spacing:.04em; }
+  .sub { margin:6px 0 0; font-size:1.1rem; opacity:.75; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:#fff; border:3px solid var(--ink);
+    border-radius:22px; padding:22px 20px; box-shadow:6px 6px 0 var(--ink); transition:transform .12s, box-shadow .12s; }
+  a.card:hover, a.card:focus-visible { transform:translate(-2px,-2px); box-shadow:9px 9px 0 var(--ink); outline:none; }
+  a.card:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink); }
+  .emoji { font-size:2.6rem; line-height:1; }
+  .jp { font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.5rem; margin:12px 0 2px; }
+  .en { font-weight:800; font-size:1.05rem; }
+  .what { margin:8px 0 0; font-size:.95rem; opacity:.75; line-height:1.4; }
+  .c1 { background:#ffe3e0; } .c2 { background:#fff1c9; } .c3 { background:#dff3e4; }
+  .c4 { background:#e0ecff; } .c5 { background:#f3e3ff; }
+  footer { text-align:center; margin-top:40px; font-size:.85rem; opacity:.6; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="sun" aria-hidden="true"></div>
+    <h1>にほんご あそび</h1>
+    <p class="sub">Japanese games · pick one to play!</p>
+  </header>
+  <div class="grid">
+    <a class="card c1" href="iro-iro/">
+      <div class="emoji" aria-hidden="true">🎨</div>
+      <div class="jp">いろいろ</div>
+      <div class="en">Iro Iro</div>
+      <p class="what">Learn 14 colours with combos, stamps and fireworks.</p>
+    </a>
+    <a class="card c2" href="toy-box/">
+      <div class="emoji" aria-hidden="true">🧸</div>
+      <div class="jp">おもちゃばこ</div>
+      <div class="en">Mia-chan's Toy Box</div>
+      <p class="what">Talk with Mia-chan about her toys.</p>
+    </a>
+    <a class="card c3" href="dobutsu-zoo/">
+      <div class="emoji" aria-hidden="true">🐘</div>
+      <div class="jp">どうぶつえん</div>
+      <div class="en">Dōbutsu Zoo</div>
+      <p class="what">Visit the zoo and learn animal names.</p>
+    </a>
+    <a class="card c4" href="shumi-club/">
+      <div class="emoji" aria-hidden="true">🩰</div>
+      <div class="jp">しゅみクラブ</div>
+      <div class="en">Shumi Club</div>
+      <p class="what">Talk about hobbies: しゅみは なんですか？</p>
+    </a>
+    <a class="card c5" href="kaiwa-cafe/">
+      <div class="emoji" aria-hidden="true">☕</div>
+      <div class="jp">かいわカフェ</div>
+      <div class="en">Kaiwa Café</div>
+      <p class="what">Chat with friends at the café: names, ages, hobbies.</p>
+    </a>
+  </div>
+  <footer>Voices recorded with ElevenLabs.</footer>
+</main>
+</body>
+</html>

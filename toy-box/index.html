@@ -1,0 +1,756 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mia-chan's Toy Box</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
+<style>
+/* Layout: one playroom card — Mia-chan + toy on a stage, step pills, a chat strip, big answer buttons below. Pastel world from the Canva lesson; single light theme by choice. */
+:root{
+  color-scheme: light;
+  --cream:#FFFCF3; --butter:#FFF3B8; --ink:#3D3150; --ink-soft:#6E6380;
+  --purple:#A97BE8; --purple-deep:#7C4FC4;
+  --pink:#FF9FCB; --sky:#8ED8F7; --mint:#9CE6C0; --sun:#FFD95C;
+  --card:#FFFFFF; --line:#EADFF7; --bad:#FF7A7A;
+  --cheer:#B4432C; --ink-on-sun:#5A4E6C;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --jp:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px;
+  background-image:radial-gradient(circle at 12% 8%,#FFF3B8 0 90px,transparent 91px),radial-gradient(circle at 92% 30%,#FDE4F1 0 70px,transparent 71px),radial-gradient(circle at 6% 85%,#E0F4FD 0 80px,transparent 81px);
+  background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.jp{font-family:var(--jp)}
+.mac{font-family:var(--body);font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--purple-deep);outline-offset:3px}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar h1{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,4.5vw,2rem);margin:0;line-height:1;flex:1;min-width:0;text-wrap:balance}
+.bar h1 small{display:block;font-family:var(--jp);font-weight:500;font-size:.8rem;color:var(--ink-soft);margin-top:4px}
+.toggles{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tog{min-height:44px;min-width:44px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem;color:var(--ink-soft)}
+.tog[aria-pressed="true"]{background:var(--purple-deep);border-color:var(--purple-deep);color:#fff}
+.tog .short{display:none}
+.homebtn{min-height:44px;border:2px solid var(--purple-deep);background:var(--card);color:var(--purple-deep);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.85rem}
+
+/* home */
+.home{background:var(--butter);border-radius:28px;padding:28px 24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.home h2{font-family:var(--display);font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.05;margin:0 0 6px}
+.home p{margin:0 0 16px;color:var(--ink-soft);font-weight:700;max-width:40ch}
+.home .btns{display:flex;gap:10px;flex-wrap:wrap}
+.home .mia-big{width:150px}
+.big{border:none;border-radius:18px;padding:14px 22px;font-family:var(--display);font-weight:800;font-size:1.2rem;box-shadow:0 5px 0 rgba(61,49,80,.18);transition:transform .12s}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(61,49,80,.18)}
+.big.primary{background:var(--purple-deep);color:#fff}
+.big.alt{background:var(--card);color:var(--ink)}
+.parade{display:flex;flex-wrap:wrap;gap:6px;font-size:1.8rem;justify-content:center;grid-column:1/-1}
+.parade span{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* game */
+.stage{background:var(--card);border-radius:28px;padding:16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:3px solid var(--line)}
+.stage .mia{width:96px;flex:none}
+.mia.talk svg{animation:talk .35s ease-in-out 2}
+@keyframes talk{50%{transform:translateY(-4px) rotate(-3deg)}}
+.stage .who{font-family:var(--display);font-weight:800;font-size:1.1rem;line-height:1.1}
+.stage .who span{display:block;font-family:var(--body);font-size:.85rem;color:var(--ink-soft);font-weight:700}
+.toy{width:110px;height:110px;border-radius:24px;background:var(--butter);display:grid;place-items:center;font-size:4rem;position:relative}
+.toy.box{background:linear-gradient(#9BE0E8,#7CCFDA);font-size:3rem}
+.toy.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.3) rotate(-15deg)}100%{transform:scale(1)}}
+.toy .name{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;font-size:.75rem;padding:2px 10px;border-radius:999px;white-space:nowrap}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.step{border-radius:14px;padding:8px 10px;font-weight:800;font-size:.85rem;opacity:.4;transition:opacity .2s,transform .2s;display:flex;gap:6px;align-items:center;min-width:0}
+.step b{font-family:var(--display);font-size:1.1rem}
+.step:nth-child(1){background:var(--pink)}.step:nth-child(2){background:var(--sky)}.step:nth-child(3){background:var(--mint)}
+.step.on{opacity:1;transform:scale(1.03)}
+.step.done{opacity:.85}
+.step.done b::after{content:" ✓"}
+
+.chat{background:var(--card);border-radius:24px;border:3px solid var(--line);padding:14px;height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:82%;width:max-content;flex-shrink:0;padding:10px 14px;border-radius:20px;animation:in .25s ease-out;line-height:1.25}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.msg.mia{background:#F3EAFE;border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--sun);border-bottom-right-radius:6px;align-self:flex-end;text-align:right}
+.msg.note{align-self:center;background:transparent;color:var(--ink-soft);font-weight:800;font-size:.9rem;text-align:center;max-width:100%}
+.msg .ro{font-family:var(--display);font-weight:800;font-size:1.35rem;display:block}
+.msg .ka{font-family:var(--jp);font-size:1rem;display:block}
+.msg .en{font-size:.85rem;color:var(--ink-soft);font-weight:700;display:block}
+.msg.me .en{color:var(--ink-on-sun)}
+.msg .speak{border:none;background:none;width:40px;height:40px;margin:-10px -8px -10px 0;padding:0;font-size:1.05rem;vertical-align:middle;border-radius:50%}
+.msg .speak:hover{background:rgba(124,79,196,.12)}
+.hide-ka .msg .ka,.hide-ka .choice .ka{display:none}
+.hide-en .msg .en,.hide-en .choice .en{display:none}
+
+/* answer dock: always pinned to the bottom of the screen so answers never fall below the fold */
+.dock{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:8px;background:var(--cream);
+  margin-inline:-6px;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;box-shadow:0 -8px 16px -10px rgba(61,49,80,.25)}
+.prompt{font-family:var(--display);font-weight:800;font-size:1.15rem;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+.prompt:empty{display:none}
+.prompt .pop{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--butter);border-radius:999px;padding:6px 16px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.prompt .pop .ro{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--cheer)}
+.prompt .pop .ka{font-family:var(--jp);font-weight:700;font-size:1rem}
+.prompt .pop .en{font-family:var(--body);font-size:.8rem;color:var(--ink-soft)}
+.hide-ka .prompt .pop .ka,.hide-en .prompt .pop .en{display:none}
+.prompt .say{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.05rem;flex:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cw{position:relative;display:flex}
+.cw .choice{flex:1}
+.hear{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:none;background:transparent;font-size:1rem;display:grid;place-items:center}
+.hear:hover{background:rgba(124,79,196,.12)}
+.choice{border:3px solid var(--line);background:var(--card);border-radius:20px;padding:12px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 var(--line);transition:transform .12s;min-height:64px}
+.choice:hover{border-color:var(--purple)}
+.choice:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.choice .em{font-size:2rem;line-height:1}
+.choice .ro{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.choice .ka{font-family:var(--jp);font-size:.95rem}
+.choice .en{font-size:.8rem;color:var(--ink-soft);font-weight:700}
+.choice.wrong{border-color:var(--bad);opacity:.45;animation:shake .4s}
+.choice.right{border-color:var(--mint);background:#E9FBF2}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.choice:disabled{cursor:default}
+
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cards{display:flex;gap:6px}
+.slot{width:44px;height:58px;border-radius:10px;background:var(--card);border:2px dashed var(--purple-deep);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--purple-deep);font-size:1.4rem}
+.slot.got{border-style:solid;background:var(--butter);font-size:1.7rem;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.stars{font-family:var(--display);font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+
+/* overlay panels */
+.overlay{position:fixed;inset:0;background:rgba(61,49,80,.35);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));z-index:20}
+.panel{background:var(--butter);border-radius:28px;padding:28px 24px;max-width:460px;width:100%;text-align:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1);max-height:100%;overflow-y:auto}
+.panel h2{font-family:var(--display);font-size:2.2rem;margin:0;line-height:1.05}
+.panel p{font-weight:700;color:var(--ink-soft);margin:8px 0 16px}
+.panel .starbig{font-size:4.5rem;line-height:1;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.panel .cheer{font-family:var(--display);color:var(--cheer);font-weight:800;font-size:1.3rem;margin-bottom:16px}
+.check{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;text-align:left;font-weight:700}
+.check .dot{width:30px;height:30px;border-radius:50%;flex:none}
+.check{width:100%;border:none;min-height:56px}
+.check .box{margin-left:auto;width:30px;height:30px;border:3px solid var(--purple-deep);border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;transition:background .2s}
+.check.on .box{background:var(--purple-deep)}
+.panel .btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* confetti when a card is won */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.9}}
+.panel .collection{display:flex;justify-content:center;gap:8px;font-size:2.4rem;margin:10px 0 18px;flex-wrap:wrap}
+
+.quiz-sound{font-family:var(--display);font-weight:800;font-size:2.4rem;text-align:center;line-height:1}
+.quiz-sound .ka{font-family:var(--jp);font-size:1.1rem;display:block;font-weight:500}
+.hide-ka .quiz-sound .ka{display:none}
+
+.step .short{display:none}
+
+/* phone: one compact screen — stage in one row, slim steps, short chat, answers pinned at the bottom */
+@media (max-width:520px){
+  body{padding-block:10px 0}
+  .wrap{gap:10px}
+  .bar{flex-wrap:nowrap;gap:8px}
+  .bar h1{font-size:1.25rem}
+  .bar h1 small{font-size:.7rem}
+  .tog{padding:8px 10px}
+  .tog .long{display:none}.tog .short{display:inline}
+  .homebtn{padding:8px 10px}
+  .homebtn .long{display:none}
+  .home{grid-template-columns:1fr;padding:20px 18px}
+  .home .mia-big{width:96px;justify-self:center;grid-row:1}
+  .stage{grid-template-columns:auto 1fr auto;padding:10px 12px;gap:10px;border-radius:22px}
+  .stage .mia{width:54px}
+  .stage .who{font-size:1rem}
+  .toy{width:72px;height:72px;font-size:2.7rem;border-radius:18px}
+  .toy.box{font-size:2.2rem}
+  .steps{gap:6px}
+  .step{padding:6px 8px;font-size:.75rem;justify-content:center;border-radius:12px}
+  .step .long{display:none}.step .short{display:inline}
+  .chat{height:clamp(130px,26vh,210px);padding:10px;border-radius:20px}
+  .msg .ro{font-size:1.15rem}
+  .choices{grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}
+  .choice{padding:10px 4px 8px;border-radius:16px;min-height:88px;justify-content:flex-end}
+  .choice .ro{font-size:1.05rem;line-height:1.1}
+  .choice .ka{font-size:.85rem}
+  .choice .en{font-size:.72rem}
+  .choice .em{font-size:1.8rem}
+  .hear{top:0;right:0;width:40px;height:40px;font-size:.9rem}
+  .choice{padding-top:30px}
+  .prompt{font-size:1rem}
+  .slot{width:34px;height:44px;font-size:1.1rem}
+  .slot.got{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.chat{scroll-behavior:auto}.confetti{display:none}}
+</style>
+
+<div class="wrap" id="app">
+  <div class="bar">
+    <h1>Mia-chan's Toy Box<small class="jp">どうぶつ と あそぼう！</small></h1>
+    <div class="toggles">
+      <button class="homebtn" id="homeBtn" hidden aria-label="Home">🏠<span class="long"> Home</span></button>
+      <button class="tog" id="togKa" aria-pressed="true" aria-label="Show kana"><span class="long">かな</span><span class="short">あ</span></button>
+      <button class="tog" id="togEn" aria-pressed="true" aria-label="Show English help"><span class="long">English</span><span class="short">En</span></button>
+      <button class="tog" id="togSnd" aria-pressed="true" aria-label="Voice"><span class="long">🔊 Voice</span><span class="short">🔊</span></button>
+    </div>
+  </div>
+  <main id="screen"></main>
+</div>
+
+<template id="miaSvg">
+<svg viewBox="0 0 120 130" aria-label="Mia-chan" role="img" style="width:100%;display:block">
+  <path d="M84 24C106 14 121 36 116 60C113 74 106 84 99 90C103 74 103 58 94 42Z" fill="#5A3A2E"/>
+  <path d="M20 118c4-26 20-36 40-36s36 10 40 36z" fill="#A97BE8"/>
+  <circle cx="60" cy="62" r="38" fill="#FFE2CC"/>
+  <path d="M21 66C21 38 37 21 60 21S99 38 99 66L94 66L93 52L27 52L26 66Z" fill="#5A3A2E"/>
+  <ellipse cx="88" cy="28" rx="7" ry="5" transform="rotate(-30 88 28)" fill="#FF9FCB"/>
+  <ellipse cx="46" cy="66" rx="4.5" ry="6" fill="#3D3150"/><ellipse cx="74" cy="66" rx="4.5" ry="6" fill="#3D3150"/>
+  <circle cx="47.5" cy="64" r="1.6" fill="#fff"/><circle cx="75.5" cy="64" r="1.6" fill="#fff"/>
+  <ellipse cx="36" cy="78" rx="7" ry="4" fill="#FF9FCB" opacity=".7"/><ellipse cx="84" cy="78" rx="7" ry="4" fill="#FF9FCB" opacity=".7"/>
+  <path d="M52 80q8 8 16 0" stroke="#3D3150" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+</template>
+
+<script>
+const ANIMALS = [
+  {ro:'inu',ka:'いぬ',en:'dog',e:'🐶',s:'wan wan!',sk:'わんわん！',se:'woof'},
+  {ro:'neko',ka:'ねこ',en:'cat',e:'🐱',s:'nyan nyan!',sk:'にゃんにゃん！',se:'meow'},
+  {ro:'buta',ka:'ぶた',en:'pig',e:'🐷',s:'bū bū!',sk:'ぶーぶー！',se:'oink'},
+  {ro:'kaeru',ka:'かえる',en:'frog',e:'🐸',s:'kero kero!',sk:'けろけろ！',se:'ribbit'},
+  {ro:'usagi',ka:'うさぎ',en:'rabbit',e:'🐰',s:'pyon pyon!',sk:'ぴょんぴょん！',se:'hop hop'},
+  {ro:'ushi',ka:'うし',en:'cow',e:'🐮',s:'mō mō!',sk:'もーもー！',se:'moo'},
+  {ro:'hitsuji',ka:'ひつじ',en:'sheep',e:'🐑',s:'mē mē!',sk:'めーめー！',se:'baa'},
+  {ro:'uma',ka:'うま',en:'horse',e:'🐴',s:'hihiin!',sk:'ひひーん！',se:'neigh'},
+  {ro:'tori',ka:'とり',en:'bird',e:'🐦',s:'chun chun!',sk:'ちゅんちゅん！',se:'tweet'},
+  {ro:'raion',ka:'らいおん',en:'lion',e:'🦁',s:'gaō!',sk:'がおー！',se:'roar'},
+];
+const ROUNDS = 4; // four character cards, like slide 16
+const QUIZ_LEN = 6;
+
+const $ = s => document.querySelector(s);
+const screen = $('#screen');
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (pool, n, must) => shuffle([must, ...shuffle(pool.filter(x=>x!==must)).slice(0,n-1)]);
+const wait = ms => new Promise(r=>setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* romaji: the display font draws macrons (ō, ū, ē) badly, so those letters use the body font */
+const roHTML = s => esc(s).replace(/([āēīōūĀĒĪŌŪ])/g, '<span class="mac">$1</span>');
+
+/* settings */
+const prefs = {ka:true, en:true, snd:true};
+try{ Object.assign(prefs, JSON.parse(localStorage.getItem('mia-prefs')||'{}')); }catch(e){}
+function applyPrefs(){
+  document.body.classList.toggle('hide-ka', !prefs.ka);
+  document.body.classList.toggle('hide-en', !prefs.en);
+  $('#togKa').setAttribute('aria-pressed', prefs.ka);
+  $('#togEn').setAttribute('aria-pressed', prefs.en);
+  $('#togSnd').setAttribute('aria-pressed', prefs.snd);
+  try{ localStorage.setItem('mia-prefs', JSON.stringify(prefs)); }catch(e){}
+}
+[['#togKa','ka'],['#togEn','en'],['#togSnd','snd']].forEach(([id,k])=>$(id).onclick=()=>{prefs[k]=!prefs[k]; if(k==='snd'&&!prefs.snd) stopAudio(); applyPrefs();});
+applyPrefs();
+
+/* voice + chimes */
+let jaVoice = null;
+function findVoice(){ try{ jaVoice = speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang)) || null; }catch(e){} }
+try{ findVoice(); speechSynthesis.onvoiceschanged = findVoice; }catch(e){}
+/* Mia-chan's recorded lines (ElevenLabs) — one audio sprite, [start, end] seconds */
+const MIA_LINES = ['げんき ですか？','げんき！','これは なに？','なに？','すき！','またね！',
+  ...ANIMALS.map(a=>a.ka+'！'), ...ANIMALS.map(a=>a.sk)];
+const MIA_SEGS = [[0,1.005],[2.394,3.024],[4.157,5.112],[5.749,6.327],[7.212,7.775],[8.428,9.129],[9.689,10.134],[10.73,11.245],[11.783,12.433],[12.977,13.572],[14.148,14.723],[15.281,15.801],[16.36,16.982],[17.544,18.131],[18.655,19.1],[19.693,20.375],[20.901,21.56],[21.907,22.612],[23.052,24.115],[24.468,25.169],[25.633,26.335],[26.763,27.864],[28.19,29.272],[29.571,30.489],[30.819,31.54],[31.892,32.914]];
+/* The child's answers — a second voice */
+const KID_LINES = ['げんき！','すき？','またね！', ...ANIMALS.map(a=>a.ka+'！'), ...ANIMALS.map(a=>a.sk)];
+const KID_SEGS = [[0,0.778],[2.292,2.849],[4.337,5.036],[6.037,6.471],[7.42,8.021],[9.03,9.539],[10.513,11.124],[12.059,12.631],[13.566,14.084],[15.021,15.637],[16.56,17.146],[18.07,18.523],[19.442,20.142],[21.049,21.695],[22.386,23.173],[23.906,25.066],[25.723,26.492],[27.203,27.927],[28.615,29.884],[30.468,31.559],[32.198,33.259],[33.88,34.605],[35.307,36.598]];
+const VOICES = {
+  mia: {url:'audio/mia.mp3', map:Object.fromEntries(MIA_LINES.map((k,i)=>[k, MIA_SEGS[i]])), buf:null, loading:null},
+  me:  {url:'audio/kid.mp3', map:Object.fromEntries(KID_LINES.map((k,i)=>[k, KID_SEGS[i]])), buf:null, loading:null},
+};
+/* Mia-chan's Japanese cheers (ElevenLabs) — segments filled in below */
+const CHEERS = {
+  sugoi:   {ro:'sugoi!',    ka:'すごい！',       en:'Amazing!'},
+  pinpon:  {ro:'pinpon!',   ka:'ピンポン！',     en:'Correct!'},
+  jozu:    {ro:'jōzu!',     ka:'じょうず！',     en:'Well done!'},
+  yatta:   {ro:'yatta!',    ka:'やった！',       en:'Yay!'},
+  moikkai: {ro:'mō ikkai!', ka:'もういっかい！', en:'One more time!'},
+  ganbatte:{ro:'ganbatte!', ka:'がんばって！',   en:'You can do it!'},
+};
+const CHEER_SEGS = [[0,1.292],[1.735,2.489],[3.113,4.014],[4.472,5.324],[5.76,6.429],[6.948,7.967]];
+VOICES.cheer = {url:'audio/cheer.mp3', map:Object.fromEntries(Object.values(CHEERS).map((c,i)=>[c.ka, CHEER_SEGS[i]]).filter(x=>x[1])), buf:null, loading:null};
+const MIA = VOICES.mia.map;
+let curSrc = null, curDone = null;
+function stopAudio(){
+  if(curSrc){ try{ curSrc.stop(); }catch(e){} curSrc = null; }
+  if(curDone){ curDone(); curDone = null; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+}
+function audioCtx(){
+  actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function loadVoice(v){
+  if(v.loading) return v.loading;
+  v.loading = fetch(v.url)
+    .then(r=>{ if(!r.ok) throw new Error('missing'); return r.arrayBuffer(); })
+    .then(b=>new Promise((res,rej)=>audioCtx().decodeAudioData(b,res,rej)))
+    .then(buf=>{ v.buf = buf; })
+    .catch(()=>{ v.buf = null; });
+  return v.loading;
+}
+function loadSprite(){ return Promise.all([loadVoice(VOICES.mia), loadVoice(VOICES.me), loadVoice(VOICES.cheer)]); }
+/* every play returns a promise that settles when the clip ends (or is stopped) */
+function playSeg(sprite, seg){
+  stopAudio();
+  return new Promise(done=>{
+    try{
+      const c = audioCtx();
+      const s = c.createBufferSource(), g = c.createGain();
+      g.gain.value = 1.15;
+      s.buffer = sprite; s.connect(g).connect(c.destination);
+      const fin = ()=>{ if(curSrc===s){ curSrc=null; curDone=null; } done(); };
+      s.onended = fin; curDone = done;
+      s.start(0, seg[0], seg[1]-seg[0]);
+      curSrc = s;
+      setTimeout(fin, (seg[1]-seg[0])*1000 + 400); // safety if onended never fires
+    }catch(e){ done(); }
+  });
+}
+function findSeg(text, who){
+  const order = who==='me' ? ['me','mia'] : ['mia','cheer','me'];
+  for(const k of order){
+    const v = VOICES[k], seg = v.map[text] || v.map[text+'！'];
+    if(seg) return {v, seg};
+  }
+  return null;
+}
+function say(text, who='mia'){
+  if(!prefs.snd || !text) return Promise.resolve();
+  const hit = findSeg(text, who);
+  if(hit){
+    if(hit.v.buf) return playSeg(hit.v.buf, hit.seg);
+    return loadVoice(hit.v).then(()=> hit.v.buf ? playSeg(hit.v.buf, hit.seg) : tts(text, who));
+  }
+  return tts(text, who);
+}
+function tts(text, who){
+  return new Promise(done=>{
+    try{
+      stopAudio();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; if(jaVoice) u.voice = jaVoice;
+      u.rate = .9; u.pitch = who==='me' ? 1.1 : 1.4;
+      u.onend = u.onerror = ()=>done();
+      speechSynthesis.speak(u);
+      setTimeout(done, 4000);
+    }catch(e){ done(); }
+  });
+}
+/* wait at least `ms`, and for the clip to finish (capped so the game never stalls) */
+function sayAndWait(text, who, ms){
+  return Promise.all([wait(ms), Promise.race([say(text, who), wait(3500)])]);
+}
+let actx;
+function chime(good){
+  if(!prefs.snd) return;
+  try{
+    audioCtx();
+    const notes = good ? [660, 880, 1320] : [300, 220];
+    notes.forEach((f,i)=>{
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = good ? 'triangle' : 'sine'; o.frequency.value = f;
+      const t = actx.currentTime + i*.09;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.25);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+.3);
+    });
+  }catch(e){}
+}
+
+/* state */
+let S = {stars:0, cards:[], run:0};
+
+/* ---------- HOME ---------- */
+function home(){
+  S.run++;
+  stopAudio();
+  $('#homeBtn').hidden = true;
+  screen.innerHTML = `
+  <section class="home">
+    <div>
+      <h2>Talk with Mia-chan!</h2>
+      <p>Show Mia-chan your animal toys. Say what it is, say its sound, and ask: <span class="jp">suki? すき？</span></p>
+      <div class="btns">
+        <button class="big primary" id="go">Play with Mia-chan</button>
+        <button class="big alt" id="quiz">Sound quiz</button>
+      </div>
+    </div>
+    <div class="mia-big">${$('#miaSvg').innerHTML}</div>
+    <div class="parade" aria-hidden="true">${ANIMALS.map((a,i)=>`<span style="animation-delay:${i*.15}s">${a.e}</span>`).join('')}</div>
+  </section>`;
+  const start = fn => { if(prefs.snd) loadSprite(); $('#homeBtn').hidden = false; fn(S.run); };
+  $('#go').onclick = ()=>start(talkGame);
+  $('#quiz').onclick = ()=>start(soundQuiz);
+}
+
+/* Home button: ask before leaving a game in progress */
+$('#homeBtn').onclick = async ()=>{
+  const res = await overlay(`
+    <h2>Leave the game?</h2>
+    <p>Your cards and stars from this game will be lost.</p>
+    <div class="btnrow">
+      <button class="big primary" data-close="stay">Keep playing</button>
+      <button class="big alt" data-close="leave">Go home</button>
+    </div>`);
+  if(res==='leave'){ document.querySelectorAll('.overlay').forEach(o=>o.remove()); $('#app').inert = false; home(); }
+};
+
+/* ---------- shared game UI ---------- */
+function gameShell(){
+  screen.innerHTML = `
+  <section class="wrap">
+    <div class="stage">
+      <div class="mia" id="mia">${$('#miaSvg').innerHTML}</div>
+      <div class="who">Mia-chan<span id="whoLine">Your teacher</span></div>
+      <div class="toy box" id="toy" aria-live="polite">🧸</div>
+    </div>
+    <div class="status">
+      <div class="cards" id="cards" aria-label="Character cards"></div>
+      <div class="stars" id="stars">⭐ 0</div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step"><b>1</b> <span class="long">Say what it is</span><span class="short">Name it</span></div>
+      <div class="step"><b>2</b> <span class="long">Say its sound</span><span class="short">Sound</span></div>
+      <div class="step"><b>3</b> <span class="long">Ask: do you like it?</span><span class="short">suki?</span></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="dock">
+      <div class="prompt" id="prompt" aria-live="polite"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+  </section>`;
+  renderCards(); renderStars();
+}
+function renderCards(){
+  const el = $('#cards'); if(!el) return;
+  el.innerHTML = Array.from({length:ROUNDS},(_,i)=> S.cards[i] ? `<div class="slot got" title="${S.cards[i].ro}">${S.cards[i].e}</div>` : `<div class="slot" aria-label="empty card">?</div>`).join('');
+}
+function renderStars(){ const el=$('#stars'); if(el){ el.textContent = '⭐ ' + S.stars; el.setAttribute('aria-label', S.stars+' stars'); } }
+function setStep(n){
+  document.querySelectorAll('.step').forEach((s,i)=>{ s.classList.toggle('on', i===n-1); s.classList.toggle('done', i<n-1); });
+}
+function bubble(who, {ro='', ka='', en=''}){
+  const chat = $('#chat'); if(!chat) return;
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  const speakBtn = ka ? `<button class="speak" aria-label="Hear ${esc(ro)} again">🔊</button>` : '';
+  d.innerHTML = (ro?`<span class="ro">${roHTML(ro)}${speakBtn}</span>`:'') + (ka?`<span class="ka">${esc(ka)}</span>`:'') + (en?`<span class="en">${esc(en)}</span>`:'');
+  const b = d.querySelector('.speak'); if(b) b.onclick = ()=>say(ka, who);
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+async function mia(line, ms=900){
+  const m = $('#mia'); if(m){ m.classList.remove('talk'); void m.offsetWidth; m.classList.add('talk'); }
+  bubble('mia', line);
+  const parts = line.say || [line.ka];
+  for(let i=0;i<parts.length;i++) await sayAndWait(parts[i], 'mia', i===parts.length-1 ? ms : 150);
+}
+async function note(text, ms=500){ const c=$('#chat'); if(!c) return; const d=document.createElement('div'); d.className='msg note'; d.textContent=text; c.appendChild(d); c.scrollTop=c.scrollHeight; await wait(ms); }
+
+/* the line above the answers now only shows Mia-chan's Japanese cheers (mō ikkai!, ganbatte! …) */
+function setPrompt(){ const p = $('#prompt'); if(p) p.innerHTML = ''; }
+function cheerPop(key){
+  const c = CHEERS[key], p = $('#prompt'); if(!c || !p) return Promise.resolve();
+  p.innerHTML = `<span class="pop"><span class="ro">${roHTML(c.ro)}</span> <span class="ka">${esc(c.ka)}</span> <span class="en">${esc(c.en)}</span></span>`;
+  const m = $('#mia'); if(m){ m.classList.remove('talk'); void m.offsetWidth; m.classList.add('talk'); }
+  return say(c.ka, 'mia');
+}
+const pickOne = a => a[Math.random()*a.length|0];
+function showDock(){ const d=$('#choices'); if(d && d.getBoundingClientRect().bottom > innerHeight) d.scrollIntoView({block:'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+
+/* ask(): show answer cards, resolve when the right one is tapped. returns true if first try.
+   Each card has its own 🔊 so children can hear an answer before choosing it. */
+function ask(options, opts={}){
+  const box = $('#choices');
+  box.innerHTML = '';
+  setPrompt();
+  return new Promise(resolve=>{
+    let tries = 0;
+    options.forEach(o=>{
+      const w = document.createElement('div'); w.className = 'cw';
+      const b = document.createElement('button');
+      b.className = 'choice';
+      b.innerHTML = (o.e?`<span class="em">${o.e}</span>`:'') + (o.ro?`<span class="ro">${roHTML(o.ro)}</span>`:'') + (o.ka?`<span class="ka">${esc(o.ka)}</span>`:'') + (o.en?`<span class="en">${esc(o.en)}</span>`:'');
+      const h = document.createElement('button');
+      h.className = 'hear'; h.textContent = '🔊'; h.setAttribute('aria-label', `Hear ${o.ro}`);
+      h.onclick = e=>{ e.stopPropagation(); say(o.ka, 'me'); };
+      b.onclick = async ()=>{
+        if(o.ok){
+          box.querySelectorAll('button').forEach(x=>x.disabled=true);
+          b.classList.add('right'); chime(true);
+          const first = tries===0;
+          if(first){ S.stars++; renderStars(); }
+          if(!opts.silent){
+            bubble('me', {ro:o.ro, ka:o.ka, en:o.en});
+            await sayAndWait(o.ka, 'me', 500); // let the whole answer play before Mia-chan replies
+            await wait(200);
+          } else await wait(300);
+          box.innerHTML=''; setPrompt('');
+          resolve(first);
+        } else {
+          tries++; chime(false); b.classList.add('wrong'); b.disabled = true;
+          cheerPop(tries===1 ? 'moikkai' : 'ganbatte');
+        }
+      };
+      w.append(b, h);
+      box.appendChild(w);
+    });
+    showDock();
+  });
+}
+function waitButton(label){
+  const box = $('#choices');
+  box.innerHTML = `<button class="big primary" style="grid-column:1/-1">${label}</button>`;
+  setPrompt();
+  showDock();
+  return new Promise(r=> box.firstChild.onclick = ()=>{ box.innerHTML=''; r(); });
+}
+
+/* modal panel: background made inert, Escape picks the first button, focus returns afterwards */
+function overlay(html, key){
+  return new Promise(r=>{
+    const prev = document.activeElement;
+    const o = document.createElement('div');
+    o.className = 'overlay';
+    o.innerHTML = `<div class="panel" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;
+    document.body.appendChild(o);
+    $('#app').inert = true;
+    const panel = o.querySelector('.panel');
+    const first = o.querySelector('[data-close]');
+    (o.querySelector('[data-focus]') || first || panel).focus();
+    const close = val=>{
+      o.remove(); document.removeEventListener('keydown', onKey);
+      if(!document.querySelector('.overlay')) $('#app').inert = false;
+      try{ prev && prev.focus && prev.focus(); }catch(e){}
+      r(val);
+    };
+    const onKey = e=>{
+      if(e.key==='Escape' && first){ e.preventDefault(); close(first.dataset.close); }
+      if(e.key==='Tab'){
+        const f = [...panel.querySelectorAll('button')];
+        if(!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); }
+        else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    o.addEventListener('click', e=>{ const t=e.target.closest('[data-close]'); if(t) close(t.dataset.close); });
+    if(key && CHEERS[key]) say(CHEERS[key].ka, 'mia');
+  });
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden','true');
+  const colors = ['#FF9FCB','#8ED8F7','#9CE6C0','#FFD95C','#A97BE8'];
+  for(let i=0;i<36;i++){
+    const p = document.createElement('i');
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.background = colors[i%colors.length];
+    p.style.setProperty('--dx', (Math.random()*160-80)+'px');
+    p.style.setProperty('--rot', (Math.random()*720-360)+'deg');
+    p.style.animationDelay = (Math.random()*.35)+'s';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(), 2300);
+}
+
+/* ---------- THE CONVERSATION GAME (slides 15–20) ---------- */
+async function talkGame(run){
+  S.stars = 0; S.cards = [];
+  gameShell();
+  const alive = ()=> run===S.run;
+  setStep(0);
+
+  // greeting
+  await mia({ro:'genki desuka?', ka:'げんき ですか？', en:'How are you?'});
+  if(!alive()) return;
+  await ask(shuffle([
+    {ro:'genki!', ka:'げんき！', en:"I'm good!", ok:true},
+    {ro:'mata ne!', ka:'またね！', en:'See you!'},
+    {ro:'nani?', ka:'なに？', en:'What is it?'},
+  ]));
+  if(!alive()) return;
+  await mia({ro:'genki!', ka:'げんき！', en:"I'm good too! Show me your animal toy!"}, 1200);
+
+  const toys = shuffle(ANIMALS).slice(0, ROUNDS);
+  for(let r=0; r<ROUNDS; r++){
+    if(!alive()) return;
+    const a = toys[r];
+    const toy = $('#toy');
+    toy.className = 'toy box'; toy.innerHTML = '🧸';
+    setStep(0);
+    await waitButton(r===0 ? '🎁 Open the toy box!' : '🎁 Pick another toy!');
+    if(!alive()) return;
+    toy.className = 'toy pop'; toy.innerHTML = a.e;
+    $('#whoLine').textContent = `Toy ${r+1} of ${ROUNDS}`;
+
+    // 1 — say what it is
+    setStep(1);
+    await mia({ro:'kore wa nani?', ka:'これは なに？', en:'What is this?'});
+    if(!alive()) return;
+    await ask(pick(ANIMALS, 3, a).map(x=>({ro:x.ro, ka:x.ka, en:x.en, ok:x===a})));
+    if(!alive()) return;
+    toy.innerHTML = `${a.e}<span class="name">${a.ro}</span>`;
+    await mia({ro:`pinpon! ${a.ro}!`, ka:`ピンポン！ ${a.ka}！`, en:`Correct! A ${a.en}!`, say:['ピンポン！', a.ka+'！']}, 700);
+
+    // 2 — say its sound
+    setStep(2);
+    await mia({ro:`${a.ro}… ?`, ka:'', en:`What sound does a ${a.en} make?`}, 500);
+    if(!alive()) return;
+    await ask(pick(ANIMALS, 3, a).map(x=>({ro:x.s, ka:x.sk, en:x.se, ok:x===a})));
+    if(!alive()) return;
+    await mia({ro:`jōzu! ${a.s}`, ka:`じょうず！ ${a.sk}`, en:'Well done! Great sound!', say:['じょうず！', a.sk]}, 800);
+
+    // 3 — ask: do you like it?
+    setStep(3);
+    await ask(shuffle([
+      {ro:'suki?', ka:'すき？', en:'Do you like it?', ok:true},
+      {ro:'nani iro?', ka:'なにいろ？', en:'What color?'},
+      {ro:'genki desuka?', ka:'げんき ですか？', en:'How are you?'},
+    ]));
+    if(!alive()) return;
+    await mia({ro:'suki!', ka:'すき！', en:`I like it! I like the ${a.en}! 💕`}, 1000);
+    setStep(4);
+
+    // collect a character card
+    S.cards.push(a); renderCards(); chime(true); confetti();
+    await mia({ro:'yatta!', ka:'やった！', en:`You got the ${a.ro} card!`}, 600);
+    if(!alive()) return;
+    if(r < ROUNDS-1){
+      await overlay(`
+        <div class="starbig" aria-hidden="true">⭐</div>
+        <h2>m<span class="mac">ō</span> ikkai!</h2>
+        <p class="jp" style="color:var(--ink);margin:4px 0 0">もういっかい！</p>
+        <p>One more time! Show Mia-chan another toy!</p>
+        <div class="cheer">ganbatte! <span class="jp">がんばって！</span></div>
+        <button class="big primary" data-close="1">Next toy</button>`, 'moikkai');
+    }
+  }
+  if(!alive()) return;
+
+  // I can do it!
+  const p = overlay(`
+    <h2>I can do it!</h2>
+    <p>Tap each box when you can say it!</p>
+    <button class="check" data-focus aria-pressed="false"><span class="dot" style="background:var(--pink)"></span>I can say animals in Japanese.<span class="box"></span></button>
+    <button class="check" aria-pressed="false"><span class="dot" style="background:var(--sky)"></span>I can say animal sounds (wan wan!).<span class="box"></span></button>
+    <button class="check" aria-pressed="false"><span class="dot" style="background:var(--mint)"></span>I can ask: suki? (Do you like it?)<span class="box"></span></button>
+    <button class="big primary" data-close="1" style="margin-top:8px">Say goodbye</button>`);
+  document.querySelectorAll('.check').forEach(c=>c.onclick=()=>{
+    const on = c.classList.toggle('on');
+    c.setAttribute('aria-pressed', on);
+    c.querySelector('.box').textContent = on ? '✓' : '';
+    if(on){ chime(true); if(document.querySelectorAll('.check.on').length===3){ confetti(); say('すごい！','mia'); } }
+  });
+  await p;
+  if(!alive()) return;
+
+  // goodbye
+  setStep(0);
+  $('#toy').className='toy pop'; $('#toy').innerHTML='👋';
+  await mia({ro:'Bye bye!', ka:'', en:'Time to go home!'}, 700);
+  if(!alive()) return;
+  await ask(shuffle([
+    {ro:'mata ne!', ka:'またね！', en:'See you!', ok:true},
+    {ro:'genki!', ka:'げんき！', en:"I'm good!"},
+    {ro:'suki?', ka:'すき？', en:'Do you like it?'},
+  ]));
+  if(!alive()) return;
+  await mia({ro:'mata ne!', ka:'またね！', en:'See you!'}, 1000);
+  if(!alive()) return;
+
+  const max = 2 + ROUNDS*3;
+  confetti();
+  const res = await overlay(`
+    <h2>Bye bye!</h2>
+    <p class="jp" style="font-size:1.2rem;color:var(--ink)">mata ne! またね！</p>
+    <div class="collection" aria-label="Your character cards">${S.cards.map(c=>`<span title="${c.ro}">${c.e}</span>`).join('')}</div>
+    <p>⭐ ${S.stars} of ${max} stars on the first try${S.stars===max?' — perfect!':''}</p>
+    <p>Play the sound quiz with Mia-chan at home!</p>
+    <div class="btnrow">
+      <button class="big primary" data-close="again">Play again</button>
+      <button class="big alt" data-close="quiz">Sound quiz</button>
+      <button class="big alt" data-close="home">Home</button>
+    </div>`, S.stars===max ? 'sugoi' : null);
+  if(!alive()) return;
+  if(res==='again') talkGame(++S.run); else if(res==='quiz') soundQuiz(++S.run); else home();
+}
+
+/* ---------- SOUND QUIZ (bonus, from the last slide) ---------- */
+async function soundQuiz(run){
+  S.stars = 0;
+  const alive = ()=> run===S.run;
+  screen.innerHTML = `
+  <section class="wrap">
+    <div class="stage">
+      <div class="mia" id="mia">${$('#miaSvg').innerHTML}</div>
+      <div class="who">Sound quiz!<span id="whoLine">Which animal?</span></div>
+      <div class="toy" id="toy">❓</div>
+    </div>
+    <div class="status"><div></div><div class="stars" id="stars">⭐ 0</div></div>
+    <div class="chat" id="chat" style="height:auto;min-height:130px;justify-content:center"></div>
+    <div class="dock">
+      <div class="prompt" id="prompt" aria-live="polite"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+  </section>`;
+  const qs = shuffle(ANIMALS).slice(0, QUIZ_LEN);
+  for(let i=0;i<qs.length;i++){
+    if(!alive()) return;
+    const a = qs[i];
+    $('#whoLine').textContent = `Question ${i+1} of ${QUIZ_LEN}`;
+    $('#toy').className='toy'; $('#toy').innerHTML='❓';
+    const chat = $('#chat');
+    chat.innerHTML = `<div class="quiz-sound">${roHTML(a.s)} <button class="speak big alt" style="font-size:1rem;padding:8px 14px;min-height:44px" aria-label="Hear the sound again">🔊</button><span class="ka">${esc(a.sk)}</span></div>
+      <div class="msg mia" style="align-self:center;margin-top:10px"><span class="ro">nani?</span><span class="ka">なに？</span><span class="en">What is it?</span></div>`;
+    chat.querySelector('.speak').onclick = ()=>say(a.sk);
+    const opts = pick(ANIMALS, 2, a).map(x=>({e:x.e, ro:x.ro, ka:x.ka, en:x.en, ok:x===a}));
+    const answered = ask(opts, {silent:true});
+    await wait(300);
+    say(a.sk);
+    await answered;
+    if(!alive()) return;
+    $('#toy').className='toy pop'; $('#toy').innerHTML = `${a.e}<span class="name">${a.ro}</span>`;
+    cheerPop('pinpon');
+    await sayAndWait('ピンポン！', 'mia', 300);
+    await sayAndWait(a.ka, 'me', 800);
+    setPrompt();
+  }
+  if(!alive()) return;
+  if(S.stars===QUIZ_LEN) confetti();
+  const res = await overlay(`
+    <div class="starbig" aria-hidden="true">⭐</div>
+    <h2>${S.stars===QUIZ_LEN?'sugoi!':'ganbatte!'}</h2>
+    <p class="jp" style="color:var(--ink);margin:4px 0 0">${S.stars===QUIZ_LEN?'すごい！ Amazing!':'がんばって！ You can do it!'}</p>
+    <p>⭐ ${S.stars} of ${QUIZ_LEN} on the first try</p>
+    <div class="btnrow">
+      <button class="big primary" data-close="again">Quiz again</button>
+      <button class="big alt" data-close="talk">Talk with Mia-chan</button>
+      <button class="big alt" data-close="home">Home</button>
+    </div>`, S.stars===QUIZ_LEN ? 'sugoi' : 'ganbatte');
+  if(!alive()) return;
+  if(res==='again') soundQuiz(++S.run); else if(res==='talk') talkGame(++S.run); else home();
+}
+
+/* title also returns home (the Home button is the visible way) */
+document.querySelector('.bar h1').style.cursor='pointer';
+document.querySelector('.bar h1').onclick = ()=>{ if(!$('#homeBtn').hidden) $('#homeBtn').click(); };
+home();
+</script>
+
+</body></html>

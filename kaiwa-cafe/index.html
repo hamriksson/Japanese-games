@@ -1,0 +1,647 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kaiwa Café</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+<style>
+/* Layout: one centered column; a meishi (business card) sets up your profile, then a café chat with a reply tray, then your finished card. */
+:root{
+  /* palette: #396000 green · #DAB716 mustard · #FF671A orange · #FA3518 red */
+  --bg:#F1F3EA; --surface:#FFFFFF; --surface-2:#F6F7F0; --ink:#1E2A10; --muted:#5B654C; --line:#D6DBC6;
+  --accent:#396000; --accent-soft:#E3EDD2; --on-accent:#FFFFFF; --pop:#FF671A; --pop-soft:#FFE6D6;
+  --good:#396000; --good-soft:#E3EDD2; --bad:#FA3518; --bad-soft:#FEE1DA; --gold:#DAB716;
+  --hanko:#FA3518; --card:#FFFFFF; --shadow:0 1px 2px rgba(30,42,16,.06),0 8px 24px rgba(30,42,16,.09);
+  --f-ja:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --f-en:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#131A0B; --surface:#1C2512; --surface-2:#17200E; --ink:#EEF1E4; --muted:#A4AD92; --line:#35422A;
+  --accent:#9CC45A; --accent-soft:#2A3A16; --on-accent:#131A0B; --pop:#FF8A4C; --pop-soft:#3B2414;
+  --good:#9CC45A; --good-soft:#22311A; --bad:#FF6A4D; --bad-soft:#3B1D16; --gold:#E8C93A;
+  --hanko:#FA3518; --card:#F6F5EC; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#131A0B; --surface:#1C2512; --surface-2:#17200E; --ink:#EEF1E4; --muted:#A4AD92; --line:#35422A;
+  --accent:#9CC45A; --accent-soft:#2A3A16; --on-accent:#131A0B; --pop:#FF8A4C; --pop-soft:#3B2414;
+  --good:#9CC45A; --good-soft:#22311A; --bad:#FF6A4D; --bad-soft:#3B1D16; --gold:#E8C93A;
+  --hanko:#FA3518; --card:#F6F5EC; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-en);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ja{font-family:var(--f-ja);font-weight:500;letter-spacing:.02em}
+.ro{font-style:italic;color:var(--muted);font-size:.9em}
+.en{color:var(--muted);font-size:.88em}
+body.hide-ro .ro{display:none}
+body.hide-en .en{display:none}
+
+/* Header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--f-ja);font-weight:900;font-size:18px}
+.brand h1{margin:0;font-family:var(--f-ja);font-weight:900;font-size:1.35rem;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.8rem;font-weight:500;font-family:var(--f-en)}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.tog{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:500;color:var(--muted)}
+.tog[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+
+/* Setup */
+.intro-text{margin:0;color:var(--muted);max-width:60ch}
+.intro-text b{color:var(--ink)}
+.meishi{background:var(--card);color:#1E2A10;border-radius:6px;box-shadow:var(--shadow);padding:22px 24px;position:relative;
+  display:grid;grid-template-columns:1fr auto;gap:8px 20px;border:1px solid rgba(27,35,64,.08);overflow:hidden}
+.meishi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--mcolor,#396000)}
+.meishi .m-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#6A7290;font-weight:700}
+.meishi .m-name{font-family:var(--f-ja);font-weight:900;font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1;margin:2px 0 8px;overflow-wrap:anywhere}
+.meishi dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.95rem}
+.meishi dt{font-family:var(--f-ja);color:#6A7290;font-size:.82rem;padding-top:2px}
+.meishi dd{margin:0;font-family:var(--f-ja);font-weight:700}
+.meishi dd span{font-family:var(--f-en);font-weight:400;color:#6A7290;font-size:.82rem;margin-left:6px}
+.hanko{width:64px;height:64px;border-radius:50%;border:3px solid var(--hanko);color:var(--hanko);display:grid;place-items:center;
+  font-family:var(--f-ja);font-weight:900;font-size:1.6rem;transform:rotate(-8deg);align-self:start;opacity:.9}
+.field{display:flex;flex-direction:column;gap:8px}
+.field > label,.field > .flabel{font-weight:700;font-size:.95rem}
+.field .flabel .ja{font-weight:700;margin-left:6px;color:var(--muted)}
+.field input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);max-width:320px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left}
+.chip .ja{font-size:1rem}
+.chip .en{font-size:.75rem}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.chip.color{flex-direction:row;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.18)}
+.setup-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:20px}
+.preview{background:var(--surface-2);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.preview .ja{font-size:1.1rem;line-height:1.8}
+.cta{align-self:flex-start;background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:1rem;display:flex;gap:10px;align-items:baseline}
+.cta .ja{font-weight:700}
+.cta:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:12px;padding:11px 18px;font-weight:500}
+
+/* Game */
+.progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.seat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;gap:8px;align-items:center;min-width:0}
+.seat .who{min-width:0;line-height:1.2}
+.seat .who .ja{font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .who small{font-size:.72rem;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat.now{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.seat.done{opacity:.75}
+.seat .stars{color:var(--gold);font-size:.72rem;letter-spacing:1px}
+.seat svg{flex:none}
+@media (max-width:520px){ .seat .who small{display:none} .seat{padding:6px;gap:6px} .seat svg{width:28px;height:28px} }
+.scorebar{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted)}
+.scorebar b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.chat{display:flex;flex-direction:column;gap:12px;min-height:120px}
+.divider{align-self:center;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 0;text-align:center}
+.divider .ja{text-transform:none;letter-spacing:.02em;font-size:.95rem;color:var(--ink);display:block}
+.row{display:flex;gap:10px;align-items:flex-end;max-width:92%}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.bubble{background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 14px;position:relative;min-width:0;display:flex;flex-direction:column;gap:1px;animation:pop .22s ease-out}
+.row.me .bubble{background:var(--accent);color:var(--on-accent);border-color:var(--accent);border-radius:18px 18px 6px 18px}
+.row.me .bubble .ro,.row.me .bubble .en{color:var(--on-accent);opacity:.8}
+.bubble .ja{font-size:1.12rem;line-height:1.6;padding-right:28px;overflow-wrap:anywhere}
+.row.me .bubble .say{background:rgba(255,255,255,.2);color:var(--on-accent)}
+.say{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;padding:0}
+.say:hover{color:var(--accent)}
+.note{font-size:.8rem;color:var(--ink);background:var(--pop-soft);border-radius:8px;padding:4px 8px;margin-top:6px;align-self:flex-start}
+.note .ja{font-size:.85rem}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.me-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;color:#fff;font-size:.95rem;border:2px solid var(--surface)}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+.tray{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.tray-h{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tray-q{font-weight:700;font-size:1.02rem}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:1px;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .ja{font-size:1.08rem}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);cursor:default;opacity:.8;text-decoration:line-through;text-decoration-color:var(--bad)}
+.opt.wrong .ja,.opt.wrong .ro,.opt.wrong .en{text-decoration:inherit}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.quiz{flex-direction:row;align-items:center;gap:10px}
+.opt.quiz > div{display:flex;flex-direction:column}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.fb{border-radius:10px;padding:10px 12px;font-size:.92rem}
+.fb.bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb.good{background:var(--good-soft);border-left:4px solid var(--good)}
+.fb .ja{font-weight:700}
+
+.slots{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slots:empty::before{content:"Tap the blocks below to build your sentence";color:var(--muted);font-size:.88rem;padding-left:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font-family:var(--f-ja);font-weight:700;font-size:1.1rem;background:var(--surface);border:1px solid var(--line);border-bottom-width:3px;border-radius:10px;padding:6px 12px}
+.tile:hover{border-color:var(--accent)}
+.slots .tile{background:var(--accent-soft);border-color:var(--accent)}
+.tile.used{visibility:hidden}
+.tile{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25}
+.tile .ro{font-family:var(--f-en);font-size:.72rem;font-weight:500}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+.endcard{align-self:stretch;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.endcard .big-stars{font-size:1.6rem;color:var(--gold);letter-spacing:3px}
+.endcard .big-stars .off{color:var(--line)}
+
+/* Final */
+.final-h{margin:0;font-family:var(--f-ja);font-weight:900;font-size:clamp(1.6rem,5vw,2.2rem);text-wrap:balance}
+.final-h small{display:block;font-family:var(--f-en);font-weight:500;font-size:1rem;color:var(--muted)}
+.speech{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;display:flex;flex-direction:column;gap:6px}
+.speech .ja{font-size:1.25rem;line-height:1.9;padding-right:32px}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.met{grid-template-columns:1fr}}
+.metcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.metcard .ja{font-size:.95rem;line-height:1.7}
+.metcard > div{min-width:0}
+.phrases{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
+.phrases table{width:100%;border-collapse:collapse;font-size:.92rem}
+.phrases th,.phrases td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.phrases tr:last-child td{border-bottom:0}
+.phrases th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.phrases td.ja{font-size:1rem;white-space:nowrap}
+h2.sec{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 -8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true">話</div><h1>Kaiwa Café<small>Conversation practice · かいわ</small></h1></div>
+    <div class="toggles" role="group" aria-label="Display options">
+      <button class="tog" id="tog-ro" aria-pressed="true">Romaji</button>
+      <button class="tog" id="tog-en" aria-pressed="true">English</button>
+      <button class="tog" id="tog-snd" aria-pressed="false">Auto-voice</button>
+    </div>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup" class="wrap" style="gap:18px">
+    <p class="intro-text">Five people are waiting at the café. Before you sit down, fill in your <b>めいし (meishi)</b>, your business card. Everyone will ask about it, so your answers need to match it.</p>
+    <div class="meishi" id="card-preview"></div>
+    <div class="setup-panel">
+      <div class="field"><label for="in-name">Your name <span class="ja">なまえ</span></label><input id="in-name" maxlength="16" value="Alex" autocomplete="off"></div>
+      <div class="field"><label for="in-age">Your age <span class="ja">なんさい？</span></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="in-age" type="number" min="1" max="99" value="25" inputmode="numeric" style="max-width:110px"><span id="age-read"></span></div></div>
+      <div class="field"><div class="flabel">Where you're from <span class="ja">どこから？</span></div><div class="chips" id="ch-country"></div></div>
+      <div class="field"><div class="flabel">Your hobby <span class="ja">しゅみ</span></div><div class="chips" id="ch-hobby"></div></div>
+      <div class="field"><div class="flabel">Favorite color <span class="ja">すきな いろ</span></div><div class="chips" id="ch-color"></div></div>
+      <div class="field"><div class="flabel">Your self-introduction <span class="ja">じこしょうかい</span></div><div class="preview" id="intro-preview"></div></div>
+      <button class="cta" id="start"><span>Enter the café</span><span class="ja">はいりましょう！</span></button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="wrap" style="gap:14px" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="scorebar"><span>Points <b id="score">0</b></span><span id="topic"></span></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="tray" id="tray" hidden></div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="final" class="wrap" style="gap:16px" hidden></section>
+</div>
+
+<script>
+(function(){
+const COUNTRIES=[
+ {ja:'アメリカ',ro:'Amerika',en:'the USA'},{ja:'イギリス',ro:'Igirisu',en:'the UK'},{ja:'カナダ',ro:'Kanada',en:'Canada'},
+ {ja:'オーストラリア',ro:'Oosutoraria',en:'Australia'},{ja:'ニュージーランド',ro:'Nyuujiirando',en:'New Zealand'},{ja:'アイルランド',ro:'Airurando',en:'Ireland'},
+ {ja:'フランス',ro:'Furansu',en:'France'},{ja:'ドイツ',ro:'Doitsu',en:'Germany'},{ja:'インド',ro:'Indo',en:'India'},
+ {ja:'ちゅうごく',ro:'Chuugoku',en:'China'},{ja:'かんこく',ro:'Kankoku',en:'Korea'},{ja:'にほん',ro:'Nihon',en:'Japan'}];
+const HOBBIES=[
+ {ja:'どくしょ',ro:'dokusho',en:'reading'},{ja:'えいが',ro:'eiga',en:'movies'},{ja:'おんがく',ro:'ongaku',en:'music'},
+ {ja:'サッカー',ro:'sakkaa',en:'soccer'},{ja:'りょうり',ro:'ryouri',en:'cooking'},{ja:'ゲーム',ro:'geemu',en:'video games'},
+ {ja:'テニス',ro:'tenisu',en:'tennis'},{ja:'りょこう',ro:'ryokou',en:'travel'},{ja:'しゃしん',ro:'shashin',en:'photography'},
+ {ja:'ダンス',ro:'dansu',en:'dancing'},{ja:'すいえい',ro:'suiei',en:'swimming'},{ja:'アニメ',ro:'anime',en:'anime'},
+ {ja:'さいほう',ro:'saihou',en:'sewing'}];
+const COLORS=[
+ {ja:'あか',ro:'aka',en:'red',hex:'#D94040'},{ja:'あお',ro:'ao',en:'blue',hex:'#2F6FD6'},{ja:'きいろ',ro:'kiiro',en:'yellow',hex:'#F2C230'},
+ {ja:'みどり',ro:'midori',en:'green',hex:'#2E9B5B'},{ja:'くろ',ro:'kuro',en:'black',hex:'#1E1E24'},{ja:'しろ',ro:'shiro',en:'white',hex:'#FFFFFF'},
+ {ja:'ピンク',ro:'pinku',en:'pink',hex:'#EE7FA8'},{ja:'むらさき',ro:'murasaki',en:'purple',hex:'#8150C4'},{ja:'オレンジ',ro:'orenji',en:'orange',hex:'#F07F2A'},
+ {ja:'ちゃいろ',ro:'chairo',en:'brown',hex:'#8A5A36'}];
+
+const NPCS=[
+ {ja:'ゆき',ro:'Yuki',role:'Classmate',topic:'Greetings · names · where you’re from',bg:'#F4B6C2',hair:'long'},
+ {ja:'はると',ro:'Haruto',role:'Café regular',topic:'Hobbies',bg:'#A8D5BA',hair:'spiky'},
+ {ja:'あおい',ro:'Aoi',role:'Art student',topic:'Colors',bg:'#B9C7F0',hair:'bob'},
+ {ja:'あいちゃん',ro:'Ai-chan',role:'Yuki’s little sister',topic:'Age',bg:'#FFC9A8',hair:'pigtails'},
+ {ja:'たなか せんせい',ro:'Tanaka-sensei',role:'Teacher',topic:'Everything together',bg:'#F2D492',hair:'sensei'}];
+
+const $=s=>document.querySelector(s);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const others=(arr,ex,n)=>shuffle(arr.filter(x=>!ex.includes(x))).slice(0,n);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(ja,ro,en,au)=>({ja,ro,en,au});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- prefs ---------- */
+let prefs={ro:true,en:true,snd:true};
+try{const p=JSON.parse(localStorage.getItem('kaiwa-prefs-v2')||'null');if(p)prefs=Object.assign(prefs,p)}catch(e){}
+function applyPrefs(){
+  document.body.classList.toggle('hide-ro',!prefs.ro);document.body.classList.toggle('hide-en',!prefs.en);
+  $('#tog-ro').setAttribute('aria-pressed',prefs.ro);$('#tog-en').setAttribute('aria-pressed',prefs.en);$('#tog-snd').setAttribute('aria-pressed',prefs.snd);
+  try{localStorage.setItem('kaiwa-prefs-v2',JSON.stringify(prefs))}catch(e){}
+}
+$('#tog-ro').onclick=()=>{prefs.ro=!prefs.ro;applyPrefs()};
+$('#tog-en').onclick=()=>{prefs.en=!prefs.en;applyPrefs()};
+$('#tog-snd').onclick=()=>{prefs.snd=!prefs.snd;applyPrefs()};
+
+/* ---------- audio (ElevenLabs clips, browser voice as fallback) ---------- */
+const canSpeak='speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let curAudio=null, playTok=0;
+function speakTTS(text){
+  return new Promise(res=>{
+    if(!canSpeak||!text) return res();
+    try{const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.85;
+      const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));if(v)u.voice=v;
+      u.onend=u.onerror=()=>res();speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,8000);}catch(e){res()}
+  });
+}
+function playClip(k){
+  return new Promise(res=>{
+    try{const a=new Audio('audio/'+k+'.mp3');curAudio=a;
+      const t=setTimeout(()=>res(true),9000);
+      a.onended=()=>{clearTimeout(t);res(true)};a.onerror=()=>{clearTimeout(t);res(false)};
+      const p=a.play();if(p&&p.catch)p.catch(()=>{clearTimeout(t);res(false)});}catch(e){res(false)}
+  });
+}
+function play(line){
+  const tok=++playTok;
+  try{if(curAudio)curAudio.pause()}catch(e){}
+  try{if(canSpeak)speechSynthesis.cancel()}catch(e){}
+  const list=line&&line.au;
+  if(!list||!list.length) return speakTTS(line&&line.ja);
+  return (async()=>{
+    for(const k of list){
+      if(tok!==playTok) return;
+      if(k==='~'){await sleep(380);continue}
+      const ok=await playClip(k);
+      if(!ok){ if(tok===playTok) await speakTTS(line.ja); return; }
+    }
+  })();
+}
+function preload(lines){lines.forEach(l=>(l&&l.au||[]).forEach(k=>{if(k!=='~'){try{const a=new Audio();a.preload='auto';a.src='audio/'+k+'.mp3'}catch(e){}}}))}
+const SPK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- avatars ---------- */
+function avatar(n,size){
+  size=size||36;
+  const hair={
+    long:'<path d="M9 27C9 9 35 9 35 27v9h-4V22c-4-4-14-4-18 0v14H9z" fill="#3B2A26"/>',
+    spiky:'<path d="M11 23c0-11 22-11 22 0l-3-3-3 3-3-4-3 4-3-4-3 4z" fill="#1F1A18"/>',
+    bob:'<path d="M9.5 25c0-14 25-14 25 0v6h-4v-9H13.5v9h-4z" fill="#5A3A2A"/>',
+    sensei:'<path d="M12 21c1-9 19-9 20 0-4-3-16-3-20 0z" fill="#9A9A9A"/>',
+    pigtails:'<circle cx="8.5" cy="23" r="5" fill="#2E211C"/><circle cx="35.5" cy="23" r="5" fill="#2E211C"/><path d="M11 24c0-12 22-12 22 0-3-4-8-5-11-5s-8 1-11 5z" fill="#2E211C"/>'}[n.hair];
+  const glasses=n.hair==='sensei'?'<g fill="none" stroke="#2a2a2a" stroke-width="1.3"><circle cx="17.5" cy="25" r="3"/><circle cx="26.5" cy="25" r="3"/><path d="M20.5 25h3"/></g>':'';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="${n.bg}"/><circle cx="22" cy="25" r="11" fill="#F6D7B8"/>${hair}<circle cx="17.5" cy="25.5" r="1.3" fill="#2a2a2a"/><circle cx="26.5" cy="25.5" r="1.3" fill="#2a2a2a"/><path d="M19.5 30q2.5 2 5 0" stroke="#B5524A" stroke-width="1.3" fill="none" stroke-linecap="round"/>${glasses}</svg>`;
+}
+
+/* ---------- profile / setup ---------- */
+let S={name:'Alex',age:25,c:2,h:2,k:1,score:0,conv:0,stars:[],facts:[],mistakes:0,firstTries:0,turns:0};
+const AU=['','いっ','に','さん','よん','ご','ろく','なな','はっ','きゅう'],AUR=['','is','ni','san','yon','go','roku','nana','has','kyuu'];
+const AT=['','じゅう','にじゅう','さんじゅう','よんじゅう','ごじゅう','ろくじゅう','ななじゅう','はちじゅう','きゅうじゅう'],ATR=['','juu','nijuu','sanjuu','yonjuu','gojuu','rokujuu','nanajuu','hachijuu','kyuujuu'];
+function ageWord(n){
+  if(!n) return {ja:'？さい',ro:'? sai',au:[]};
+  if(n===20) return {ja:'はたち',ro:'hatachi',au:['tanaka/m_hatachi']};
+  const t=Math.floor(n/10),u=n%10;
+  if(!t) return {ja:AU[u]+'さい',ro:AUR[u]+'sai',au:['tanaka/m_age'+u]};
+  if(!u) return {ja:AT[t].slice(0,-1)+'っさい',ro:ATR[t].slice(0,-2)+'ussai',au:['tanaka/m_age'+t+'0']};
+  return {ja:AT[t]+AU[u]+'さい',ro:ATR[t]+' '+AUR[u]+'sai',au:['tanaka/m_tens'+t,'tanaka/m_age'+u]};
+}
+const P=()=>({name:S.name,age:S.age,a:ageWord(S.age),c:COUNTRIES[S.c],h:HOBBIES[S.h],k:COLORS[S.k]});
+function chipRow(el,arr,key,isColor){
+  el.innerHTML=arr.map((x,i)=>`<button class="chip${isColor?' color':''}" data-i="${i}" aria-pressed="${S[key]===i}">${isColor?`<span class="sw" style="background:${x.hex}"></span><span style="display:flex;flex-direction:column;line-height:1.25">`:''}<span class="ja">${x.ja}</span><span class="en">${cap(x.en)}</span>${isColor?'</span>':''}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=+b.dataset.i;el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderCard()};
+}
+function introLines(p){return [M.hajime(),M.name(p),M.age(p),M.from(p),M.shumi(p),M.like(p),M.yoroshiku()]}
+function cardHTML(p){
+  return `<div><div class="m-label">めいし · meishi</div><div class="m-name">${esc(p.name)}</div>
+   <dl><dt>なんさい</dt><dd>${p.a.ja}<span>${p.age||''}</span></dd><dt>どこから</dt><dd>${p.c.ja}<span>${p.c.en}</span></dd><dt>しゅみ</dt><dd>${p.h.ja}<span>${p.h.en}</span></dd><dt>すきな いろ</dt><dd>${p.k.ja}<span>${p.k.en}</span></dd></dl></div>
+   <div class="hanko" aria-hidden="true">${esc((p.name.trim()[0]||'?').toUpperCase())}</div>`;
+}
+function renderCard(){
+  S.name=$('#in-name').value.trim()||'';
+  const av=parseInt($('#in-age').value,10);S.age=av>=1&&av<=99?av:0;
+  const p=P(); const shown=Object.assign({},p,{name:S.name||'…'});
+  const card=$('#card-preview');card.innerHTML=cardHTML(shown);card.style.setProperty('--mcolor',p.k.hex==='#FFFFFF'?'#C9CED9':p.k.hex);
+  const ls=introLines(shown);
+  $('#intro-preview').innerHTML=`<div class="ja">${ls.map(l=>esc(l.ja)).join(' ')}</div><div class="ro">${ls.map(l=>esc(l.ro)).join(' ')}</div><div class="en">${ls.map(l=>esc(l.en)).join(' ')}</div>`;
+  $('#start').disabled=!S.name||!S.age;
+  $('#age-read').innerHTML=S.age?`<span class="ja">${p.a.ja}</span> <span class="ro">${p.a.ro}</span>${S.age===20?' <span class="en">(20 has a special word)</span>':''}`:'<span class="en">Enter a number from 1 to 99</span>';
+}
+$('#in-name').addEventListener('input',renderCard);$('#in-age').addEventListener('input',renderCard);
+
+/* ---------- scripts ---------- */
+function wrong(line,why){return {line,ok:false,why}}
+function right(line){return {line,ok:true}}
+const ci=x=>COUNTRIES.indexOf(x), hi=x=>HOBBIES.indexOf(x), ki=x=>COLORS.indexOf(x);
+// Romaji shown under each sentence block
+const ROMA={'わたし':'watashi','は':'wa','です':'desu','です。':'desu.','か':'ka','が':'ga','から':'kara','しゅみ':'shumi','はじめまして。':'hajimemashite.','こちらこそ':'kochira koso','きました。':'kimashita.'};
+[...COUNTRIES,...HOBBIES,...COLORS].forEach(x=>{ROMA[x.ja]=x.ro});
+const roma=x=>ROMA[x]||'';
+const tileHTML=x=>`<span class="ja">${esc(x)}</span>${roma(x)?`<span class="ro">${esc(roma(x))}</span>`:''}`;
+// Your lines, read aloud by Tanaka-sensei as a model answer
+const M={
+  hajime:()=>L('はじめまして。','Hajimemashite.','Nice to meet you.',['tanaka/m_hajime']),
+  age:p=>L(`${p.a.ja} です。`,`${cap(p.a.ro)} desu.`,`I’m ${p.age} years old.`,p.a.au),
+  matane:()=>L('またね！','Mata ne!','See you!',['tanaka/m_matane']),
+  name:p=>L(`わたしは ${p.name} です。`,`Watashi wa ${p.name} desu.`,`I’m ${p.name}.`,['tanaka/m_watashiwa','~','tanaka/m_desu']),
+  from:p=>L(`${p.c.ja} から きました。`,`${p.c.ro} kara kimashita.`,`I’m from ${p.c.en}.`,['tanaka/m_from'+ci(p.c)]),
+  shumi:p=>L(`しゅみは ${p.h.ja} です。`,`Shumi wa ${p.h.ro} desu.`,`My hobby is ${p.h.en}.`,['tanaka/m_shumi'+hi(p.h)]),
+  like:p=>L(`${p.k.ja} が すきです。`,`${cap(p.k.ro)} ga suki desu.`,`I like ${p.k.en}.`,['tanaka/m_like'+ki(p.k)]),
+  yoroshiku:()=>L('よろしく おねがいします。','Yoroshiku onegaishimasu.','Nice to meet you. / Please treat me well.',['tanaka/m_yoroshiku']),
+  kochira:()=>L('こちらこそ、 よろしく おねがいします。','Kochira koso, yoroshiku onegaishimasu.','Likewise, nice to meet you.',['tanaka/m_kochira']),
+  genki:()=>L('はい、 げんきです。','Hai, genki desu.','Yes, I’m fine.',['tanaka/m_genki']),
+  suki:()=>L('はい、 すきです。','Hai, suki desu.','Yes, I like it.',['tanaka/m_suki']),
+  arigatou:()=>L('ありがとうございます。','Arigatou gozaimasu.','Thank you very much.',['tanaka/m_arigatou'])
+};
+const W={
+  oyasumi:why=>wrong(L('おやすみなさい。','Oyasuminasai.','Good night.'),why||'おやすみなさい means “good night”.'),
+  itadaki:()=>wrong(L('いただきます。','Itadakimasu.','(said before eating)'),'いただきます is said before a meal, not in a conversation like this.')
+};
+// Opening for someone you already know: げんきですか instead of はじめまして
+function knownOpen(n,vo,p,boku,q){return[
+  {t:'npc',line:L(`こんにちは、 ${p.name}さん！ げんき ですか。`,`Konnichiwa, ${p.name}-san! Genki desu ka?`,`Hi, ${p.name}! How are you?`,[vo+'/hi','~',vo+'/genki']),note:{ja:'げんき ですか',txt:'means “how are you?”. Use it with people you already know.'}},
+  {t:'choose',q:q||`You already know ${n.ro}. Answer:`,opts:[right(M.genki()),
+    wrong(L('はじめまして。','Hajimemashite.','Nice to meet you.'),`はじめまして is only for the very first meeting. You already know ${n.ro}.`),
+    wrong(L('げんき ですか。','Genki desu ka.','How are you?'),'That repeats the question back. Answer it with はい、 げんきです.')]},
+  {t:'npc',line:L(boku?'ぼくも げんきです。':'わたしも げんきです。',boku?'Boku mo genki desu.':'Watashi mo genki desu.','I’m fine too.',[vo+'/metoo']),note:{ja:'も',txt:'means “too” or “also”.'}}
+]}
+const SCRIPTS=[
+ // Yuki
+ (p,f,known)=>{const oc=others(COUNTRIES,[p.c],1)[0];
+  const first=[
+   {t:'npc',line:L('こんにちは！ はじめまして。','Konnichiwa! Hajimemashite.','Hello! Nice to meet you.',['yuki/greet'])},
+   {t:'choose',q:'Yuki greets you. Reply:',opts:[right(M.hajime()),W.oyasumi('おやすみなさい means “good night”. When you meet someone for the first time, say はじめまして.'),W.itadaki()]},
+   {t:'npc',line:L('わたしは ゆき です。 おなまえは？','Watashi wa Yuki desu. Onamae wa?','I’m Yuki. What’s your name?',['yuki/name'])},
+   {t:'choose',q:'Tell Yuki your name:',opts:[right(M.name(p)),
+     wrong(L(`わたしは ${p.name} ですか。`,`Watashi wa ${p.name} desu ka.`,`Am I ${p.name}?`),'Adding か turns a sentence into a question. You’re telling her, not asking.'),
+     wrong(L(`${p.name} から きました。`,`${p.name} kara kimashita.`,`I came from ${p.name}.`),'から きました is for where you come from, not your name.')]}];
+  const mid=[
+   {t:'npc',line:L(`${p.name}さん、 どこから きましたか。`,`${p.name}-san, doko kara kimashita ka?`,`${p.name}, where are you from?`,['yuki/where']),note:{ja:'さん',txt:'is added after other people’s names. Never after your own.'}},
+   {t:'choose',q:'Say where you’re from:',opts:[right(M.from(p)),
+     wrong(L(`${oc.ja} から きました。`,`${oc.ro} kara kimashita.`,`I’m from ${oc.en}.`),`Good grammar, but your meishi says you’re from ${p.c.en} (${p.c.ja}).`),
+     wrong(L(`${p.c.ja} が すきです。`,`${p.c.ro} ga suki desu.`,`I like ${p.c.en}.`),'が すきです means “I like”. To say where you’re from, use から きました.')]},
+   {t:'npc',line:L(`そうですか！ わたしは ${f.c.ja} から きました。`,`Sou desu ka! Watashi wa ${f.c.ro} kara kimashita.`,`Oh, really! I’m from ${f.c.en}.`,['yuki/soudesuka','yuki/from'+ci(f.c)])}];
+  const last=known?[]:[
+   {t:'npc',line:L('よろしく おねがいします。','Yoroshiku onegaishimasu.','Nice to meet you. (Please treat me well.)',['yuki/yoroshiku'])},
+   {t:'choose',q:'Finish the introduction:',opts:[right(M.kochira()),
+     wrong(L('ごちそうさまでした。','Gochisousama deshita.','Thank you for the meal.'),'ごちそうさまでした is said after eating.'),
+     wrong(L('はい、 そうです。','Hai, sou desu.','Yes, that’s right.'),'Answer よろしく おねがいします with the same phrase. こちらこそ means “likewise”.')]}];
+  return [...(known?knownOpen(NPCS[0],'yuki',p,false):first),...mid,...last,
+   {t:'quiz',q:'Quick check: where is Yuki from?',opts:shuffle([right(f.c),...others(COUNTRIES,[f.c],2).map(x=>wrong(x))])}];
+ },
+ // Haruto
+ (p,f,known)=>{const oh=others(HOBBIES,[p.h],1)[0];
+  const first=[
+   {t:'npc',line:L('はじめまして。 ぼくは はると です。','Hajimemashite. Boku wa Haruto desu.','Nice to meet you. I’m Haruto.',['haruto/greet']),note:{ja:'ぼく',txt:'means “I”. It’s casual and mostly used by men and boys.'}},
+   {t:'build',q:`Introduce yourself: “I’m ${p.name}.”`,tiles:['わたし','は',p.name,'です'],extra:['か','が'],line:M.name(p),hint:'Pattern: わたし は [name] です'}];
+  return [...(known?knownOpen(NPCS[1],'haruto',p,true):first),
+   {t:'npc',line:L('しゅみは なんですか。','Shumi wa nan desu ka?','What’s your hobby?',['haruto/shumi'])},
+   {t:'choose',q:'Tell Haruto your hobby:',opts:[right(M.shumi(p)),
+     wrong(L(`しゅみは ${oh.ja} です。`,`Shumi wa ${oh.ro} desu.`,`My hobby is ${oh.en}.`),`Good grammar, but your meishi says your hobby is ${p.h.en} (${p.h.ja}).`),
+     wrong(L(`${p.h.ja} から きました。`,`${cap(p.h.ro)} kara kimashita.`,`I came from ${p.h.en}.`),'から きました is for places. For hobbies, use しゅみは … です.')]},
+   {t:'npc',line:L(`いいですね！ ぼくは ${f.h.ja} が すきです。`,`Ii desu ne! Boku wa ${f.h.ro} ga suki desu.`,`Nice! I like ${f.h.en}.`,['haruto/iine','haruto/like'+hi(f.h)]),note:{ja:'いいですね',txt:'means “that’s nice!”. Handy for reacting.'}},
+   {t:'npc',line:L(`${p.name}さんは ${f.h.ja} が すきですか。`,`${p.name}-san wa ${f.h.ro} ga suki desu ka?`,`${p.name}, do you like ${f.h.en}?`,['haruto/q'+hi(f.h)])},
+   {t:'choose',q:'Say yes, you like it:',opts:[right(M.suki()),
+     wrong(L('はい、 すきですか。','Hai, suki desu ka.','Yes, do I like it?'),'Drop the か when you answer. か is only for asking.'),
+     wrong(L('はい、 きました。','Hai, kimashita.','Yes, I came.'),'きました means “came”. Answer a すきですか question with すきです.')]},
+   {t:'quiz',q:'Quick check: what does Haruto like?',opts:shuffle([right(f.h),...others(HOBBIES,[f.h],2).map(x=>wrong(x))])}];
+ },
+ // Aoi
+ (p,f,known)=>{const ok=others(COLORS,[p.k],1)[0];
+  const first=[
+   {t:'npc',line:L('こんにちは。 わたしは あおい です。 よろしく おねがいします。','Konnichiwa. Watashi wa Aoi desu. Yoroshiku onegaishimasu.','Hello. I’m Aoi. Nice to meet you.',['aoi/greet'])},
+   {t:'choose',q:'Introduce yourself in one go:',opts:[right(L(`はじめまして。 ${p.name} です。 よろしく おねがいします。`,`Hajimemashite. ${p.name} desu. Yoroshiku onegaishimasu.`,`Nice to meet you. I’m ${p.name}. Nice to meet you.`,['tanaka/m_hajime','~','tanaka/m_desu','tanaka/m_yoroshiku'])),
+     wrong(L(`はじめまして。 ${p.name} ですか。`,`Hajimemashite. ${p.name} desu ka.`,`Nice to meet you. Am I ${p.name}?`),'The か makes it a question. Just say [name] です.'),
+     wrong(L(`はじめまして。 ${p.name} が すきです。`,`Hajimemashite. ${p.name} ga suki desu.`,`Nice to meet you. I like ${p.name}.`),'が すきです means “I like…”. To give your name, use [name] です.')]}];
+  return [...(known?knownOpen(NPCS[2],'aoi',p,false):first),
+   {t:'npc',line:L('なにいろが すきですか。','Nani iro ga suki desu ka?','What color do you like?',['aoi/iro']),note:{ja:'なにいろ',txt:'means “what color”. なに (what) + いろ (color).'}},
+   {t:'choose',q:'Tell Aoi your favorite color:',opts:[right(M.like(p)),
+     wrong(L(`${ok.ja} が すきです。`,`${cap(ok.ro)} ga suki desu.`,`I like ${ok.en}.`),`Good grammar, but your meishi says you like ${p.k.en} (${p.k.ja}).`),
+     wrong(L(`${p.k.ja} から きました。`,`${cap(p.k.ro)} kara kimashita.`,`I came from ${p.k.en}.`),'から きました is for places. For things you like, use が すきです.')]},
+   {t:'npc',line:L(`わあ、 いいですね！ わたしは ${f.k.ja} が すきです。`,`Waa, ii desu ne! Watashi wa ${f.k.ro} ga suki desu.`,`Wow, nice! I like ${f.k.en}.`,['aoi/waa','aoi/like'+ki(f.k)])},
+   {t:'npc',line:L('しゅみは なんですか。','Shumi wa nan desu ka?','What’s your hobby?',['aoi/shumi'])},
+   {t:'build',q:`Say: “My hobby is ${p.h.en}.”`,tiles:['しゅみ','は',p.h.ja,'です'],extra:['が','から'],line:M.shumi(p),hint:'Pattern: しゅみ は [hobby] です'},
+   {t:'npc',line:L('へえ、 いいですね！','Hee, ii desu ne!','Oh, that’s nice!',['aoi/hee'])},
+   {t:'quiz',color:true,q:'Quick check: what color does Aoi like?',opts:shuffle([right(f.k),...others(COLORS,[f.k],3).map(x=>wrong(x))])}];
+ },
+ // Ai-chan, Yuki's little sister, 7 years old
+ (p,f,known)=>{const oa=p.age>=10?p.age-3:p.age+3;const oaw=ageWord(oa);return[
+  ...(known?knownOpen(NPCS[3],'ai',p,false):[
+   {t:'npc',line:L('こんにちは！ あい です。','Konnichiwa! Ai desu.','Hi! I’m Ai.',['ai/greet']),note:{ja:'ちゃん',txt:'is used instead of さん for young children, so you call her あいちゃん.'}},
+   {t:'choose',q:'Ai-chan says hi. Introduce yourself:',opts:[right(L(`はじめまして。 ${p.name} です。`,`Hajimemashite. ${p.name} desu.`,`Nice to meet you. I’m ${p.name}.`,['tanaka/m_hajime','~','tanaka/m_desu'])),
+     wrong(L(`はじめまして。 ${p.name}ちゃん です。`,`Hajimemashite. ${p.name}-chan desu.`,`Nice to meet you. I’m little ${p.name}.`),'Never add ちゃん or さん to your own name.'),
+     W.oyasumi()]}]),
+  {t:'npc',line:L('なんさい ですか？','Nansai desu ka?','How old are you?',['ai/nansai']),note:{ja:'なんさい',txt:'means “how old”. なん (what) + さい (years old).'}},
+  {t:'choose',q:'Tell Ai-chan your age:',opts:[right(M.age(p)),
+    wrong(L(`${oaw.ja} です。`,`${cap(oaw.ro)} desu.`,`I’m ${oa} years old.`),`Good grammar, but your meishi says you’re ${p.age} (${p.a.ja}).`),
+    wrong(L(`${p.a.ja} から きました。`,`${cap(p.a.ro)} kara kimashita.`,`I came from ${p.age} years old.`),'から きました is for places. For your age, use [age] です.')]},
+  {t:'npc',line:L('わたしは ななさい です！','Watashi wa nanasai desu!','I’m seven!',['ai/me7']),note:{ja:'ななさい',txt:'is 7 years old. Some numbers change sound before さい: いっさい (1), はっさい (8), じゅっさい (10).'}},
+  {t:'npc',line:L(`わたしは ${f.k.ja} が すきです！ ${p.name}さんは？`,`Watashi wa ${f.k.ro} ga suki desu! ${p.name}-san wa?`,`I like ${f.k.en}! What about you, ${p.name}?`,['ai/like'+ki(f.k)]),note:{ja:'〜さんは？',txt:'means “and you?”. A quick way to ask the same question back.'}},
+  {t:'choose',q:'Tell her your favorite color:',opts:[right(M.like(p)),
+    wrong(L(`${p.k.ja} が すきですか。`,`${cap(p.k.ro)} ga suki desu ka.`,`Do you like ${p.k.en}?`),'That asks a question. Answer with が すきです.'),
+    wrong(L(`${p.k.ja} から きました。`,`${cap(p.k.ro)} kara kimashita.`,`I came from ${p.k.en}.`),'から きました is for places, not colors.')]},
+  {t:'npc',line:L('またね！','Mata ne!','See you!',['ai/matane']),note:{ja:'またね',txt:'is a casual “see you!”. Use it with friends and children.'}},
+  {t:'choose',q:'Say goodbye:',opts:[right(M.matane()),W.itadaki(),
+    wrong(L('はじめまして。','Hajimemashite.','Nice to meet you.'),'はじめまして is for meeting someone, not for leaving.')]},
+  {t:'quiz',q:'Quick check: how old is Ai-chan?',opts:shuffle([right({ja:'ななさい',ro:'nanasai',en:'7'}),wrong({ja:'はっさい',ro:'hassai',en:'8'}),wrong({ja:'ごさい',ro:'gosai',en:'5'})])}
+ ]},
+ // Tanaka-sensei: your teacher, so always someone you know
+ (p,f)=>{const ok=others(COLORS,[p.k],1)[0];return[
+  ...knownOpen(NPCS[4],'tanaka',p,false,'Tanaka-sensei is your teacher, so you already know her. Answer:'),
+  {t:'npc',line:L('じこしょうかいを して ください。','Jikoshoukai o shite kudasai.','Please introduce yourself.',['tanaka/jiko']),note:{ja:'じこしょうかい',txt:'means “self-introduction”.'}},
+  {t:'build',q:`Start: “Nice to meet you. I’m ${p.name}.”`,tiles:['はじめまして。','わたし','は',p.name,'です。'],extra:['こちらこそ'],line:L(`はじめまして。 わたしは ${p.name} です。`,`Hajimemashite. Watashi wa ${p.name} desu.`,`Nice to meet you. I’m ${p.name}.`,['tanaka/m_hajime','tanaka/m_watashiwa','~','tanaka/m_desu']),hint:'Greeting first, then わたし は [name] です'},
+  {t:'build',q:`Next: “I’m from ${p.c.en}.”`,tiles:[p.c.ja,'から','きました。'],extra:['が','です'],line:M.from(p),hint:'Pattern: [place] から きました'},
+  {t:'npc',line:L('なんさい ですか。','Nansai desu ka?','How old are you?',['tanaka/nansai'])},
+  {t:'choose',q:'Tell her your age:',opts:[right(M.age(p)),
+    wrong(L(`${p.a.ja} ですか。`,`${cap(p.a.ro)} desu ka.`,`Am I ${p.age}?`),'か makes it a question. Answer without it.'),
+    wrong(L(`しゅみは ${p.a.ja} です。`,`Shumi wa ${p.a.ro} desu.`,`My hobby is ${p.age} years old.`),'しゅみ is for hobbies. For your age, just say [age] です.')]},
+  {t:'npc',line:L('しゅみは？','Shumi wa?','And your hobby?',['tanaka/shumi']),note:{ja:'しゅみは？',txt:'Dropping なんですか makes a short, friendly question.'}},
+  {t:'choose',q:'Answer the short question:',opts:[right(M.shumi(p)),
+    wrong(L(`しゅみは ${p.h.ja} ですか。`,`Shumi wa ${p.h.ro} desu ka.`,`Is my hobby ${p.h.en}?`),'That’s a question because of か. Answer without it.'),
+    wrong(L(`${p.h.ja} から きました。`,`${cap(p.h.ro)} kara kimashita.`,`I came from ${p.h.en}.`),'から きました is for places, not hobbies.')]},
+  {t:'npc',line:L('すきな いろは？','Suki na iro wa?','And your favorite color?',['tanaka/iro']),note:{ja:'すきな いろ',txt:'means “favorite color”.'}},
+  {t:'choose',q:'Answer:',opts:[right(M.like(p)),
+    wrong(L(`${ok.ja} が すきです。`,`${cap(ok.ro)} ga suki desu.`,`I like ${ok.en}.`),`Your meishi says ${p.k.en} (${p.k.ja}).`),
+    wrong(L(`${p.k.ja} は しゅみです。`,`${cap(p.k.ro)} wa shumi desu.`,`${cap(p.k.en)} is a hobby.`),'Colors aren’t hobbies. Use [color] が すきです.')]},
+  {t:'npc',line:L(`ありがとう！ しゅみは ${f.h.ja} です。 すきな いろは ${f.k.ja} です。`,`Arigatou! Shumi wa ${f.h.ro} desu. Suki na iro wa ${f.k.ro} desu.`,`Thanks! My hobby is ${f.h.en}. My favorite color is ${f.k.en}.`,['tanaka/arigatou','tanaka/m_shumi'+hi(f.h),'tanaka/iro'+ki(f.k)])},
+  {t:'npc',line:L('よくできました！','Yoku dekimashita!','Well done!',['tanaka/yoku']),note:{ja:'よくできました',txt:'means “well done!”. Teachers say it a lot.'}},
+  {t:'choose',q:'Thank your teacher:',opts:[right(M.arigatou()),W.itadaki(),
+    wrong(L('はじめまして。','Hajimemashite.','Nice to meet you.'),'You already know Tanaka-sensei, so はじめまして doesn’t fit.')]},
+  {t:'quiz',q:'Quick check: what is Tanaka-sensei’s hobby?',opts:shuffle([right(f.h),...others(HOBBIES,[f.h],2).map(x=>wrong(x))])},
+  {t:'quiz',color:true,q:'And which color does she like?',opts:shuffle([right(f.k),...others(COLORS,[f.k],3).map(x=>wrong(x))])}
+ ]}
+];
+
+/* ---------- rendering ---------- */
+const chat=$('#chat'), tray=$('#tray');
+let runId=0;
+function scrollEnd(el){try{(el||tray).scrollIntoView({behavior:'smooth',block:'end'})}catch(e){}}
+function lineHTML(l){return `<div class="ja">${esc(l.ja)}</div><div class="ro">${esc(l.ro)}</div><div class="en">${esc(l.en)}</div>`}
+function addNpc(n,l,note){
+  const row=document.createElement('div');row.className='row npc';
+  row.innerHTML=`${avatar(n)}<div class="bubble">${lineHTML(l)}<button class="say" aria-label="Play audio">${SPK}</button>${note?`<div class="note"><span class="ja">${note.ja}</span> ${esc(note.txt)}</div>`:''}</div>`;
+  row.querySelector('.say').onclick=()=>play(l);
+  chat.appendChild(row);return prefs.snd?play(l):null;
+}
+function addMe(l){
+  const p=P();const row=document.createElement('div');row.className='row me';
+  row.innerHTML=`<div class="me-av" style="background:${p.k.hex==='#FFFFFF'?'#8A93AD':p.k.hex}">${esc((p.name[0]||'?').toUpperCase())}</div><div class="bubble">${lineHTML(l)}<button class="say" aria-label="Hear Tanaka-sensei say it">${SPK}</button></div>`;
+  row.querySelector('.say').onclick=()=>play(l);
+  chat.appendChild(row);return prefs.snd?play(l):null;
+}
+async function typing(n,my){
+  const row=document.createElement('div');row.className='row npc';row.innerHTML=`${avatar(n)}<div class="bubble typing" aria-label="typing"><i></i><i></i><i></i></div>`;
+  chat.appendChild(row);scrollEnd(row);await sleep(650);row.remove();if(my!==runId)throw 'abort';
+}
+function award(first){S.turns++;if(first){S.firstTries++;S.score+=10}else S.score+=4;$('#score').textContent=S.score}
+function trayOpen(head,q){tray.hidden=false;tray.innerHTML=`<div class="tray-h"><span>${head}</span></div><div class="tray-q">${esc(q)}</div>`;}
+function fb(msg,good){let f=tray.querySelector('.fb');if(!f){f=document.createElement('div');tray.appendChild(f)}f.className='fb '+(good?'good':'bad');f.innerHTML=msg;}
+
+function doChoose(t){return new Promise(res=>{
+  trayOpen('Your reply',t.q);
+  const box=document.createElement('div');box.className='opts';
+  let first=true;
+  shuffle(t.opts).forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML=lineHTML(o.line);
+    b.onclick=()=>{
+      if(o.ok){award(first);tray.hidden=true;res(addMe(o.line))}
+      else{first=false;S.mistakes++;b.classList.add('wrong','shake');b.disabled=true;fb(`<b>Not quite.</b> ${esc(o.why)}`)}
+    };box.appendChild(b);
+  });
+  tray.appendChild(box);scrollEnd();
+})}
+
+function doBuild(t){return new Promise(res=>{
+  trayOpen('Build the sentence',t.q);
+  const tiles=[...t.tiles,...t.extra].map((x,i)=>({x,i}));
+  let order=shuffle(tiles);let tries=0;
+  while(order.slice(0,t.tiles.length).map(o=>o.x).join('|')===t.tiles.join('|')&&tiles.length>1)order=shuffle(tiles);
+  const slots=document.createElement('div');slots.className='slots';
+  const bank=document.createElement('div');bank.className='bank';
+  const placed=[];
+  function draw(){
+    slots.innerHTML='';bank.innerHTML='';
+    placed.forEach((o,k)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=tileHTML(o.x);b.setAttribute('aria-label','Remove '+o.x);b.onclick=()=>{placed.splice(k,1);draw()};slots.appendChild(b)});
+    order.forEach(o=>{const b=document.createElement('button');b.className='tile'+(placed.includes(o)?' used':'');b.innerHTML=tileHTML(o.x);b.onclick=()=>{if(!placed.includes(o)){placed.push(o);draw()}};bank.appendChild(b)});
+  }
+  const row=document.createElement('div');row.className='btnrow';
+  const chk=document.createElement('button');chk.className='btn';chk.textContent='Check';
+  const clr=document.createElement('button');clr.className='btn sec';clr.textContent='Clear';
+  clr.onclick=()=>{placed.length=0;draw()};
+  chk.onclick=()=>{
+    if(placed.map(o=>o.x).join('|')===t.tiles.join('|')){award(tries===0);tray.hidden=true;res(addMe(t.line));return}
+    tries++;S.mistakes++;slots.classList.remove('shake');void slots.offsetWidth;slots.classList.add('shake');
+    fb(tries>=2?`<b>Here’s the answer:</b> <span class="ja">${esc(t.tiles.join(' '))}</span> <span class="ro">(${esc(t.tiles.map(x=>roma(x)||x).join(' '))})</span>. Build it to continue.`:`<b>Not quite.</b> ${esc(t.hint)}. One block is extra.`);
+  };
+  row.append(chk,clr);tray.append(slots,bank,row);draw();scrollEnd();
+})}
+
+function doQuiz(t){return new Promise(res=>{
+  trayOpen('Did you catch that?',t.q);
+  const box=document.createElement('div');box.className='opts';let first=true;
+  t.opts.forEach(o=>{
+    const x=o.line;const b=document.createElement('button');b.className='opt quiz';
+    b.innerHTML=`${t.color?`<span class="sw" style="width:22px;height:22px;background:${x.hex}"></span>`:''}<div><span class="ja">${esc(x.ja)}</span><span class="ro">${esc(cap(x.ro))}</span></div>`;
+    b.onclick=async()=>{
+      if(o.ok){award(first);b.classList.add('right');box.querySelectorAll('.opt').forEach(z=>z.disabled=true);fb(`<b>そうです！</b> That’s right: <span class="ja">${esc(x.ja)}</span> (${esc(x.en)}).`,true);await sleep(1100);tray.hidden=true;res()}
+      else{first=false;S.mistakes++;b.classList.add('wrong','shake');b.disabled=true;fb(`<b>Not that one.</b> Scroll up and look for the line about it.`)}
+    };box.appendChild(b);
+  });
+  tray.appendChild(box);scrollEnd();
+})}
+
+function renderProgress(){
+  $('#progress').innerHTML=NPCS.map((n,i)=>{
+    const st=S.stars[i];const cls=i===S.conv&&st==null?'now':(st!=null?'done':'');
+    return `<div class="seat ${cls}">${avatar(n,34)}<div class="who"><span class="ja">${n.ja}</span>${st!=null?`<span class="stars" aria-label="${st} stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:`<small>${n.role}</small>`}</div></div>`}).join('');
+  const n=NPCS[S.conv];$('#topic').textContent=n?`${S.conv+1} / ${NPCS.length} · ${n.topic}`:'';
+}
+
+async function runConversation(i){
+  const my=++runId;S.conv=i;renderProgress();
+  const n=NPCS[i];const known=isKnown(i);S.known[i]=known;const turns=SCRIPTS[i](P(),S.facts[i],known);preload(turns.filter(t=>t.line).map(t=>t.line));const startMistakes=S.mistakes;
+  const d=document.createElement('div');d.className='divider';d.innerHTML=`<span class="ja">${n.ja}</span>${n.role} · ${known?'You’ve met before':'First meeting'} · ${n.topic}`;chat.appendChild(d);
+  try{
+    for(const t of turns){
+      if(my!==runId)return;
+      if(t.t==='npc'){await typing(n,my);await addNpc(n,t.line,t.note);}
+      else if(t.t==='choose')await doChoose(t);
+      else if(t.t==='build')await doBuild(t);
+      else if(t.t==='quiz')await doQuiz(t);
+      if(my!==runId)return;
+    }
+  }catch(e){return}
+  const m=S.mistakes-startMistakes;const st=m===0?3:m<=2?2:1;S.stars[i]=st;addMet(i);renderProgress();
+  const end=document.createElement('div');end.className='endcard';
+  const last=i===NPCS.length-1;
+  end.innerHTML=`<div><div class="big-stars">${'★'.repeat(st)}<span class="off">${'★'.repeat(3-st)}</span></div><div style="color:var(--muted);font-size:.9rem">${m===0?'Perfect conversation!':m+' slip'+(m>1?'s':'')+'. Keep going!'}</div></div>`;
+  const b=document.createElement('button');b.className='btn';b.textContent=last?'See your meishi':`Next: meet ${NPCS[i+1].ro} →`;
+  b.onclick=()=>{b.disabled=true;last?showFinal():runConversation(i+1)};
+  end.appendChild(b);chat.appendChild(end);scrollEnd(end);b.focus({preventScroll:true});
+}
+
+function metList(){try{const m=JSON.parse(localStorage.getItem('kaiwa-met-v2')||'{}');return m[S.name.toLowerCase()]||S._met||[]}catch(e){return S._met||[]}}
+function addMet(i){const l=metList().slice();if(!l.includes(i))l.push(i);S._met=l;try{const m=JSON.parse(localStorage.getItem('kaiwa-met-v2')||'{}');m[S.name.toLowerCase()]=l;localStorage.setItem('kaiwa-met-v2',JSON.stringify(m))}catch(e){}}
+function isKnown(i){return i===4||metList().includes(i)}
+function factLines(i,f){return [[[`${f.c.ja} から きました。`,`From ${f.c.en}.`]],[[`${f.h.ja} が すきです。`,`Likes ${f.h.en}.`]],[[`${f.k.ja} が すきです。`,`Likes ${f.k.en}.`]],[[`ななさい です。`,`7 years old.`],[`${f.k.ja} が すきです。`,`Likes ${f.k.en}.`]],[[`しゅみは ${f.h.ja} です。`,`Hobby: ${f.h.en}.`],[`すきな いろは ${f.k.ja} です。`,`Favorite color: ${f.k.en}.`]]][i]}
+function startGame(){
+  const p=P();
+  S.score=0;S.stars=[];S.known=[];S.mistakes=0;S.firstTries=0;S.turns=0;$('#score').textContent='0';
+  const yc=others(COUNTRIES,[p.c,COUNTRIES[11]],1)[0];
+  S.facts=[0,1,2,3,4].map(i=>({c:i===0?yc:COUNTRIES[11],h:others(HOBBIES,[p.h],1)[0],k:others(COLORS,[p.k],1)[0]}));
+  chat.innerHTML='';tray.hidden=true;
+  $('#setup').hidden=true;$('#final').hidden=true;$('#game').hidden=false;
+  window.scrollTo(0,0);runConversation(0);
+}
+$('#start').onclick=()=>{if(S.name)startGame()};
+
+function showFinal(){
+  runId++;const p=P();$('#game').hidden=true;const F=$('#final');F.hidden=false;
+  const total=S.stars.reduce((a,b)=>a+b,0);const acc=S.turns?Math.round(S.firstTries/S.turns*100):0;
+  const ls=introLines(p);
+  const PH=[['はじめまして。','Nice to meet you (first meeting)'],['げんき ですか。','How are you? (someone you know)'],['はい、 げんきです。','Yes, I’m fine.'],['＿ も げんきです。','＿ am fine too.'],['わたしは ＿ です。','I am ＿.'],['おなまえは？','What’s your name?'],['どこから きましたか。','Where are you from?'],['＿ から きました。','I’m from ＿.'],['なんさい ですか。','How old are you?'],['＿さい です。','I’m ＿ years old.'],['しゅみは なんですか。','What’s your hobby?'],['しゅみは ＿ です。','My hobby is ＿.'],['なにいろが すきですか。','What color do you like?'],['＿ が すきです。','I like ＿.'],['よろしく おねがいします。','Nice to meet you / please treat me well'],['こちらこそ。','Likewise.'],['またね！','See you! (casual)']];
+  F.innerHTML=`<h2 class="final-h">おつかれさまでした！<small>You met everyone at the café. Play again and they’ll greet you with げんき ですか, because now you’re friends.</small></h2>
+   <div class="meishi" style="--mcolor:${p.k.hex==='#FFFFFF'?'#C9CED9':p.k.hex}">${cardHTML(p)}</div>
+   <div class="speech"><button class="say" id="say-intro" aria-label="Play your introduction">${SPK}</button><div class="ja">${ls.map(l=>esc(l.ja)).join(' ')}</div><div class="ro">${ls.map(l=>esc(l.ro)).join(' ')}</div><div class="en">${ls.map(l=>esc(l.en)).join(' ')}</div></div>
+   <div class="statrow"><div class="stat"><b>${S.score}</b><span>points</span></div><div class="stat"><b style="color:var(--gold)">${total}<span style="font-size:1rem;color:var(--muted)"> / ${NPCS.length*3}</span></b><span>stars</span></div><div class="stat"><b>${acc}%</b><span>right first try</span></div></div>
+   <h2 class="sec">People you met</h2>
+   <div class="met">${NPCS.map((n,i)=>{const f=S.facts[i];return `<div class="metcard">${avatar(n,40)}<div><b>${n.ro}</b> <span style="color:var(--gold)">${'★'.repeat(S.stars[i]||0)}</span><div class="ja">${factLines(i,f).map(x=>x[0]).join(' ')}</div><div class="en">${factLines(i,f).map(x=>x[1]).join(' ')}</div></div></div>`}).join('')}</div>
+   <h2 class="sec">Phrases you used</h2>
+   <div class="phrases"><table><thead><tr><th>Japanese</th><th>Meaning</th></tr></thead><tbody>${PH.map(r=>`<tr><td class="ja">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+   <div class="btnrow"><button class="btn" id="again">Play again as friends</button><button class="btn sec" id="edit">Change my meishi</button></div>`;
+  $('#say-intro').onclick=()=>play({ja:ls.map(l=>l.ja).join(' '),au:ls.flatMap(l=>(l.au||[]).concat('~'))});
+  $('#again').onclick=startGame;
+  $('#edit').onclick=()=>{F.hidden=true;$('#setup').hidden=false;window.scrollTo(0,0)};
+  window.scrollTo(0,0);
+}
+
+/* ---------- boot ---------- */
+function start(data){
+  if(data&&data.profile){Object.assign(S,data.profile);$('#in-name').value=S.name;if(S.age)$('#in-age').value=S.age}
+  applyPrefs();
+  chipRow($('#ch-country'),COUNTRIES,'c');chipRow($('#ch-hobby'),HOBBIES,'h');chipRow($('#ch-color'),COLORS,'k',true);
+  renderCard();
+}
+try{window.claude?.hot?.snapshot?.(()=>({profile:{name:S.name,age:S.age,c:S.c,h:S.h,k:S.k}}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+})();
+</script>
+
+</body></html>

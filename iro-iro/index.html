@@ -1,0 +1,796 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Iro Iro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* Layout: one centered column; home = play card + color dictionary, game = HUD over a prompt and a grid of big tappable answers */
+:root{
+  --bg:#ECEFF7; --surface:#FFFFFF; --surface-2:#F5F6FB; --ink:#1A1F35; --muted:#5B6385; --line:#D7DCEC;
+  --accent:#2B4C9B; --accent-ink:#FFFFFF; --seal:#C8323C; --good:#23925A; --bad:#C8323C;
+  --shadow:0 1px 2px rgb(26 31 53 / .06), 0 10px 28px rgb(26 31 53 / .09);
+  --display:"Mochiy Pop One","Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1428; --surface:#18203B; --surface-2:#1E2746; --ink:#EEF0FA; --muted:#A2A9CB; --line:#2D3759;
+  --accent:#90A9F2; --accent-ink:#0E1428; --seal:#F2645F; --good:#5CD38C; --bad:#F2645F;
+  --shadow:0 1px 2px rgb(0 0 0 / .3), 0 12px 30px rgb(0 0 0 / .35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1428; --surface:#18203B; --surface-2:#1E2746; --ink:#EEF0FA; --muted:#A2A9CB; --line:#2D3759;
+  --accent:#90A9F2; --accent-ink:#0E1428; --seal:#F2645F; --good:#5CD38C; --bad:#F2645F;
+  --shadow:0 1px 2px rgb(0 0 0 / .3), 0 12px 30px rgb(0 0 0 / .35); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ruby rt{font-size:.42em;font-family:var(--body);font-weight:700;letter-spacing:.05em;color:var(--muted)}
+
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;width:42vmax;height:42vmax;border-radius:50%;filter:blur(70px);opacity:.16;animation:drift 26s ease-in-out infinite alternate}
+.ambient i:nth-child(1){background:#D7263D;left:-14vmax;top:-12vmax}
+.ambient i:nth-child(2){background:#1E5AA8;right:-16vmax;top:10vh;animation-delay:-8s}
+.ambient i:nth-child(3){background:#F2C230;left:20vw;bottom:-22vmax;animation-delay:-15s}
+@keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.12)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+
+.app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:6px 18px}
+.brand{display:flex;align-items:baseline;gap:10px;background:none;border:0;padding:0}
+.logo{font-family:var(--display);font-size:30px;letter-spacing:.02em;line-height:1}
+.logo span:nth-child(1){color:#D7263D}.logo span:nth-child(2){color:#1E5AA8}.logo span:nth-child(3){color:#E0A800}.logo span:nth-child(4){color:#3A9D4F}
+.brand small{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:700}
+.iconbtn svg{width:18px;height:18px;flex:none}
+.voicechip{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voicechip .q{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);letter-spacing:.04em}
+
+/* HOME */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding-block:8px 30px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.hero h1 .jp{display:block;font-size:.62em;color:var(--muted);margin-bottom:6px}
+.hero p{margin:0 0 18px;color:var(--muted);max-width:44ch;font-size:17px}
+.swatchrow{display:flex;gap:6px;flex-wrap:wrap}
+.swatchrow span{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12);animation:bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.18s)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.play{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);display:grid;gap:16px}
+.play h2{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chip{text-align:left;border:2px solid var(--line);background:var(--surface-2);border-radius:16px;padding:10px 12px;display:grid;gap:1px;transition:border-color .15s,transform .15s}
+.chip b{font-size:16px}.chip small{font-size:13px;color:var(--muted);line-height:1.3}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.chip:active{transform:scale(.97)}
+.start{border:0;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-size:22px;padding:16px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 60%,#000);transition:transform .1s,box-shadow .1s}
+.start:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.start small{font-family:var(--body);font-weight:700;font-size:15px;opacity:.85}
+.best{font-size:14px;color:var(--muted);text-align:center;margin:-4px 0 0;font-variant-numeric:tabular-nums}
+
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 14px}
+.sechead h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0}
+.sechead p{margin:0;color:var(--muted);font-size:15px}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.dcard{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:4px;align-content:start;transition:transform .15s}
+.dcard:hover{transform:translateY(-2px)}
+.ink{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgb(255 255 255 / .55),transparent 42%),var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .14),0 4px 10px color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:6px;transition:transform .2s}
+.dcard.speaking .ink{animation:pulse .7s ease}
+@keyframes pulse{40%{transform:scale(1.18)}}
+.dword{font-family:var(--display);font-size:28px;line-height:1.5}
+.dmeta{font-size:14px;color:var(--muted)}.dmeta b{color:var(--ink)}
+.dfact{font-size:13px;color:var(--muted);line-height:1.4;margin-top:4px}
+.spk{position:absolute;top:14px;right:14px;width:20px;height:20px;color:var(--muted)}
+
+/* GAME */
+.stage{max-width:680px;margin:0 auto;display:grid;gap:16px}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex:1;min-width:0}
+.dot{flex:1;max-width:28px;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:transparent;transition:transform .3s}
+.dot.now{border-color:var(--accent);transform:scale(1.15)}
+.dot.ok{background:var(--c);border-color:transparent;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .15)}
+.dot.miss{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line) 3px 5px)}
+.score{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums;min-width:70px;text-align:right}
+.combo{font-weight:900;font-size:14px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.combo.hot{background:var(--seal);border-color:var(--seal);color:#fff;animation:pulse .5s}
+.timebar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--good),var(--accent));border-radius:inherit}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:24px 18px;min-height:230px;display:grid;place-items:center;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.prompt .label{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bigword{font-family:var(--display);font-size:clamp(64px,16vw,104px);line-height:1.35}
+.romaji{font-size:18px;font-weight:700;color:var(--muted)}
+.listenbtn{width:132px;height:132px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;position:relative;box-shadow:0 8px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.listenbtn:active{transform:translateY(5px);box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.listenbtn svg{width:58px;height:58px}
+.listenbtn::before,.listenbtn::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);opacity:0}
+.listenbtn.talking::before{animation:ring 1.2s ease-out infinite}
+.listenbtn.talking::after{animation:ring 1.2s ease-out .4s infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.blob{width:170px;height:170px;border-radius:46% 54% 52% 48% / 52% 46% 54% 48%;background:radial-gradient(circle at 32% 28%,rgb(255 255 255 / .5),transparent 40%),var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .14),0 14px 30px color-mix(in srgb,var(--c) 45%,transparent);animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{50%{border-radius:54% 46% 47% 53% / 46% 55% 45% 54%;transform:rotate(6deg)}}
+.opts{display:grid;gap:12px}
+.opts.n3{grid-template-columns:repeat(3,1fr)}
+.opts.n4{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative;border:0;border-radius:24px;min-height:110px;transition:transform .12s,opacity .3s,box-shadow .2s}
+.opt.sw{background:radial-gradient(circle at 25% 22%,rgb(255 255 255 / .4),transparent 45%),var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .14),0 6px 0 color-mix(in srgb,var(--c) 65%,#000)}
+.opt.wd{background:var(--surface);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;padding:12px 8px}
+.opt.wd .w{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.5}
+.opt.wd .r{font-size:14px;color:var(--muted);font-weight:700}
+.opt:active{transform:translateY(4px)}
+.opt .key{position:absolute;top:8px;left:10px;font-size:12px;font-weight:900;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255 / .75);color:#1A1F35}
+.opt.right{outline:4px solid var(--good);outline-offset:4px;animation:pop .45s}
+.opt.wrong{outline:4px solid var(--bad);outline-offset:4px;animation:shake .4s}
+.opt.dim{opacity:.35}
+@keyframes pop{40%{transform:scale(1.07)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.feedback{min-height:52px;text-align:center;font-weight:700;font-size:17px;color:var(--muted)}
+.feedback b{color:var(--ink)}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ghost{border:0;background:none;color:var(--muted);font-weight:700;font-size:14px;padding:8px 4px}
+
+/* RESULTS */
+.results{max-width:620px;margin:0 auto;display:grid;gap:18px;text-align:center}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:26px 20px;box-shadow:var(--shadow);display:grid;gap:14px;justify-items:center}
+.stars{display:flex;gap:10px}
+.stars svg{width:64px;height:64px;color:var(--line);transform:scale(.4);opacity:.3;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s,color .3s}
+.stars svg.on{color:#F2B705;transform:scale(1);opacity:1}
+.stars svg.shown{transform:scale(1);opacity:1}
+.rtitle{font-family:var(--display);font-size:clamp(30px,7vw,42px);margin:0;line-height:1.3}
+.rtitle small{display:block;font-family:var(--body);font-size:16px;font-weight:700;color:var(--muted)}
+.bignum{font-family:var(--display);font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stats div{background:var(--surface-2);border-radius:16px;padding:10px 6px}
+.stats b{display:block;font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted);font-weight:700}
+.review{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.review button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700}
+.review i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .14)}
+.rbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rbtns .start{padding:14px 26px;font-size:19px}
+.secondary{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 22px;font-weight:900}
+
+/* STAMP + BANNER */
+.stamp{position:fixed;left:50%;top:40%;z-index:80;width:150px;height:150px;margin:-75px 0 0 -75px;border:6px solid var(--seal);border-radius:50%;color:var(--seal);background:color-mix(in srgb,var(--surface) 72%,transparent);display:flex;align-items:center;justify-content:center;gap:2px;writing-mode:vertical-rl;pointer-events:none;opacity:0}
+.stamp::before{content:"";position:absolute;inset:7px;border:2px solid var(--seal);border-radius:50%}
+.stamp .k{font-family:var(--display);font-size:46px;line-height:1}
+.stamp .y{font-size:13px;font-weight:900;letter-spacing:.1em}
+.stamp.show{animation:stamp 1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(2.3)}16%{opacity:1;transform:rotate(-14deg) scale(.9)}26%{transform:rotate(-14deg) scale(1)}72%{opacity:1}100%{opacity:0;transform:rotate(-14deg) scale(1.05)}}
+.banner{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:81;transform:translate(-50%,calc(-100% - 60px));background:var(--seal);color:#fff;border-radius:999px;padding:10px 22px;font-family:var(--display);font-size:20px;white-space:nowrap;box-shadow:var(--shadow);pointer-events:none;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.banner.show{transform:translate(-50%,0)}
+.flash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,var(--c),transparent 65%)}
+.flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:.35}100%{opacity:0}}
+
+/* SETTINGS */
+.overlay{position:fixed;inset:0;z-index:90;background:rgb(10 14 30 / .45);display:grid;place-items:center;padding:16px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;width:min(460px,100%);max-height:90vh;overflow:auto;display:grid;gap:16px;box-shadow:var(--shadow)}
+.sheet h2{font-family:var(--display);font-weight:400;margin:0;font-size:24px}
+.field{display:grid;gap:6px}
+.field label,.field .flabel{font-weight:900;font-size:14px}
+.field select,.field input[type=range]{width:100%}
+.field select{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);background:var(--surface-2);border-radius:14px;padding:12px;line-height:1.5}
+.note b{color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:700}
+.toggle input{width:20px;height:20px;accent-color:var(--accent)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .voicechip .nm{display:none}
+}
+@media (max-width:460px){
+  .opts.n3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .opt{min-height:96px}
+  .opts.n3 .opt.wd .w{font-size:22px}
+  .chips{grid-template-columns:1fr 1fr}
+  .stars svg{width:52px;height:52px}
+  .bignum{font-size:46px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .stamp.show{animation:none;opacity:1;transform:rotate(-14deg)}
+}
+</style>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="flash" id="flash"></div>
+<div class="stamp" id="stamp" aria-hidden="true"><span class="k">正解</span><span class="y">せいかい</span></div>
+<div class="banner" id="banner" role="status" aria-live="polite"></div>
+
+<div class="app">
+  <header class="top">
+    <button class="brand" id="homeBtn" aria-label="Iro Iro home">
+      <span class="logo" lang="ja"><span>い</span><span>ろ</span><span>い</span><span>ろ</span></span>
+      <small>Japanese colors</small>
+    </button>
+    <div class="tools">
+      <button class="iconbtn" id="soundBtn" aria-label="Sound effects on" title="Sound effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="soundWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+      <button class="iconbtn voicechip" id="voiceBtn" title="Choose the Japanese voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span class="nm" id="voiceName">Voice</span><span class="q" id="voiceQ" hidden>HD</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero">
+        <div>
+          <h1><span class="jp" lang="ja">いろを おぼえよう！</span>Learn the colors of Japan by ear</h1>
+          <p>Listen to a native-style voice, tap the matching color, and build combos. Ten quick questions per round.</p>
+          <div class="swatchrow" id="swatchrow" aria-hidden="true"></div>
+        </div>
+        <div class="play">
+          <h2>Game mode</h2>
+          <div class="chips" id="modeChips">
+            <button class="chip" data-mode="mix" aria-pressed="true"><b>Mix</b><small>All three kinds of question</small></button>
+            <button class="chip" data-mode="listen" aria-pressed="false"><b>Listen</b><small>Hear a word, tap its color</small></button>
+            <button class="chip" data-mode="read" aria-pressed="false"><b>Read</b><small>See the kanji, tap its color</small></button>
+            <button class="chip" data-mode="name" aria-pressed="false"><b>Name</b><small>See a color, pick its word</small></button>
+          </div>
+          <h2>Colors</h2>
+          <div class="chips" id="levelChips">
+            <button class="chip" data-level="easy" aria-pressed="true"><b>Beginner</b><small>8 basic colors, 3 choices</small></button>
+            <button class="chip" data-level="all" aria-pressed="false"><b>All 14</b><small>Every color, 4 choices</small></button>
+          </div>
+          <button class="start" id="startBtn"><span lang="ja">はじめ！</span><small>Start</small></button>
+          <p class="best" id="bestLine">No best score yet for this mode.</p>
+        </div>
+      </div>
+
+      <div class="sechead">
+        <h2><ruby lang="ja">色<rt>いろ</rt></ruby> dictionary</h2>
+        <p>Tap any color to hear it spoken.</p>
+      </div>
+      <div class="dict" id="dict"></div>
+    </section>
+
+    <!-- GAME -->
+    <section id="game" hidden>
+      <div class="stage">
+        <div class="hud">
+          <div class="dots" id="dots"></div>
+          <span class="combo" id="combo">×1</span>
+          <span class="score" id="score">0</span>
+        </div>
+        <div class="timebar" aria-hidden="true"><i id="timebar"></i></div>
+        <div class="prompt" id="prompt"></div>
+        <div class="opts" id="opts"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="gamebar">
+          <button class="ghost" id="quitBtn">Quit round</button>
+          <span class="ghost" style="cursor:default">Keys 1 to 4 answer · Space replays</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" hidden>
+      <div class="results">
+        <div class="rcard">
+          <div class="stars" id="stars"></div>
+          <h2 class="rtitle" id="rtitle"></h2>
+          <div class="bignum" id="rscore">0</div>
+          <div class="stats">
+            <div><b id="rcorrect">0/10</b><span>Correct</span></div>
+            <div><b id="rcombo">0</b><span>Best combo</span></div>
+            <div><b id="rbest">0</b><span>Best score</span></div>
+          </div>
+        </div>
+        <div id="reviewWrap">
+          <p style="margin:0 0 10px;font-weight:700;color:var(--muted)" id="reviewLabel">Tap to hear the colors you missed</p>
+          <div class="review" id="review"></div>
+        </div>
+        <div class="rbtns">
+          <button class="start" id="againBtn"><span lang="ja">もういちど</span><small>Play again</small></button>
+          <button class="secondary" id="backBtn">Back to dictionary</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="settings" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="row"><h2 id="setTitle">Voice &amp; sound</h2><button class="iconbtn" id="closeSet">Done</button></div>
+    <div class="field">
+      <span class="flabel">Voice</span>
+      <div class="chips" id="voicePick" style="grid-template-columns:1fr">
+        <button class="chip" data-v="sunny" aria-pressed="true"><b>Sunny</b><small>ElevenLabs · warm, friendly female voice</small></button>
+        <button class="chip" data-v="koki" aria-pressed="false"><b>Koki</b><small>ElevenLabs · friendly young male voice</small></button>
+        <button class="chip" data-v="device" aria-pressed="false"><b>Device voice</b><small>Your browser's built-in Japanese voice</small></button>
+      </div>
+    </div>
+    <div class="field" id="deviceOpts" hidden>
+      <label for="voiceSel">Device voice</label>
+      <select id="voiceSel"></select>
+      <label for="rateSel">Speaking speed <span id="rateVal"></span></label>
+      <input type="range" id="rateSel" min="0.6" max="1.2" step="0.05">
+    </div>
+    <div class="row">
+      <button class="iconbtn" id="testVoice">Play a sample</button>
+      <label class="toggle"><input type="checkbox" id="sfxToggle"> Sound effects</label>
+    </div>
+    <div class="note" id="voiceNote"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+const COLORS = [
+  {id:'aka',     kanji:'赤',   kana:'あか',     romaji:'aka',      en:'red',        hex:'#D7263D', fact:'Babies are 赤ちゃん (akachan), "little red ones".'},
+  {id:'ao',      kanji:'青',   kana:'あお',     romaji:'ao',       en:'blue',       hex:'#1E5AA8', fact:'A green traffic light is called 青 in Japanese.'},
+  {id:'kiiro',   kanji:'黄色', kana:'きいろ',   romaji:'kiiro',    en:'yellow',     hex:'#F2C230', fact:'黄 is yellow and 色 (iro) means color.'},
+  {id:'midori',  kanji:'緑',   kana:'みどり',   romaji:'midori',   en:'green',      hex:'#3A9D4F', fact:'Midori first meant fresh spring sprouts.'},
+  {id:'shiro',   kanji:'白',   kana:'しろ',     romaji:'shiro',    en:'white',      hex:'#FFFFFF', fact:'Castle (城) is also read shiro, with a different kanji.'},
+  {id:'kuro',    kanji:'黒',   kana:'くろ',     romaji:'kuro',     en:'black',      hex:'#1B1B1F', fact:'A black belt in judo is 黒帯 (kuro-obi).'},
+  {id:'pinku',   kanji:'ピンク', kana:'ピンク', romaji:'pinku',    en:'pink',       hex:'#F48FB1', fact:'Borrowed from English. The native word is 桃色 (momoiro).'},
+  {id:'orenji',  kanji:'オレンジ', kana:'オレンジ', romaji:'orenji', en:'orange',   hex:'#F07A24', fact:'Borrowed from English. Traditionally 橙色 (daidai-iro).'},
+  {id:'chairo',  kanji:'茶色', kana:'ちゃいろ', romaji:'chairo',   en:'brown',      hex:'#7B4A2A', fact:'Literally "tea color", after roasted tea leaves.'},
+  {id:'murasaki',kanji:'紫',   kana:'むらさき', romaji:'murasaki', en:'purple',     hex:'#7A3E9D', fact:'Named for the gromwell plant once used to dye purple.'},
+  {id:'haiiro',  kanji:'灰色', kana:'はいいろ', romaji:'haiiro',   en:'gray',       hex:'#8A8D93', fact:'Literally "ash color". You also hear グレー (gurē).'},
+  {id:'mizuiro', kanji:'水色', kana:'みずいろ', romaji:'mizuiro',  en:'light blue', hex:'#7CC6E8', fact:'Literally "water color", a pale sky blue.'},
+  {id:'kiniro',  kanji:'金色', kana:'きんいろ', romaji:"kin'iro",  en:'gold',       hex:'#D4A72C', fact:'金 is gold, as in 金曜日 (kin\'yōbi), Friday.'},
+  {id:'giniro',  kanji:'銀色', kana:'ぎんいろ', romaji:"gin'iro",  en:'silver',     hex:'#B9C0C9', fact:'銀 is silver, and 銀行 (ginkō) is a bank.'},
+];
+const BY = Object.fromEntries(COLORS.map(c => [c.id, c]));
+const BEGINNER = ['aka','ao','kiiro','midori','shiro','kuro','pinku','orenji'];
+const PRAISE = [['p_sugoi','すごい！','Amazing!'],['p_yatta','やったね！','You did it!'],['p_seikai','せいかい！','Correct!'],['p_jouzu','じょうず！','Nicely done!'],['p_iine','いいね！','Nice!']];
+const PRAISE_BIG = [['p_kanpeki','かんぺき！','Perfect!'],['p_migoto','みごと！','Splendid!'],['p_tensai','てんさい！','Genius!']];
+// Every line the game speaks. Keys match the ElevenLabs clips in voice/<voice>/<key>.mp3; the text is the device-voice fallback.
+const CLIP_TEXT = { start: 'はじめ！', wrong: 'ざんねん。こたえは、', hello: 'こんにちは！ いろを おぼえよう。',
+  r0: 'もういちど、がんばろう！', r1: 'いいね！ がんばったね！', r2: 'よくできました！', r3: 'まんてん！ すばらしい！' };
+const AI_VOICES = { sunny: 'Sunny', koki: 'Koki' };
+COLORS.forEach(c => CLIP_TEXT[c.id] = c.kana);
+const ROUND = 10, QTIME = 9000;
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const isKatakana = c => c.kanji === c.kana;
+const wordHTML = (c, ruby = true) => isKatakana(c) || !ruby ? `<span lang="ja">${c.kanji}</span>` : `<ruby lang="ja">${c.kanji}<rt>${c.kana}</rt></ruby>`;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('iroiro:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('iroiro:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+[...PRAISE, ...PRAISE_BIG].forEach(p => CLIP_TEXT[p[0]] = p[1]);
+const settings = { rate: store.get('rate', 0.9), sound: store.get('sound', true), voice: store.get('voice', null), src: store.get('voiceSrc', 'sunny') };
+if (!(settings.src in AI_VOICES) && settings.src !== 'device') settings.src = 'sunny';
+
+/* ---------- AUDIO ---------- */
+let ac, master, voiceGain;
+function actx() {
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    ac = new AC(); master = ac.createGain(); master.gain.value = 0.55;
+    const comp = ac.createDynamicsCompressor(); master.connect(comp).connect(ac.destination);
+    voiceGain = ac.createGain(); voiceGain.gain.value = 1; voiceGain.connect(ac.destination);
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(f, t, dur, type = 'sine', vol = .3, glide) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t + dur + .05);
+}
+function bell(f, t, vol = .22, dur = 1.1) {
+  tone(f, t, dur, 'sine', vol); tone(f * 2.01, t, dur * .5, 'sine', vol * .35); tone(f * 3.03, t, dur * .25, 'triangle', vol * .12);
+}
+function noise(t, dur, vol, freq, ftype = 'highpass') {
+  const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = buf; f.type = ftype; f.frequency.value = freq; g.gain.value = vol;
+  src.connect(f).connect(g).connect(master); src.start(t);
+}
+// Yo scale (Japanese pentatonic): semitones from C
+const YO = [0, 2, 5, 7, 9];
+const yoNote = (step, base = 523.25) => base * Math.pow(2, (YO[step % 5] + 12 * Math.floor(step / 5)) / 12);
+const sfx = {
+  ok() { return settings.sound && actx(); },
+  tap() { if (!this.ok()) return; tone(1046, ac.currentTime, .07, 'sine', .08); },
+  correct(combo) {
+    if (!this.ok()) return; const t = ac.currentTime, s = Math.min(combo, 8);
+    [0, 1, 2].forEach((k, i) => bell(yoNote(s + k * 2), t + i * .085, .2));
+    if (combo >= 3) noise(t + .2, .35, .05, 6000);
+  },
+  wrong() {
+    if (!this.ok()) return; const t = ac.currentTime;
+    tone(330, t, .16, 'triangle', .22, 260); tone(220, t + .15, .35, 'triangle', .22, 130);
+  },
+  taiko() {
+    if (!this.ok()) return; const t = ac.currentTime;
+    tone(150, t, .55, 'sine', .8, 48); noise(t, .09, .35, 900, 'lowpass');
+    tone(150, t + .22, .45, 'sine', .6, 50); noise(t + .22, .08, .25, 900, 'lowpass');
+  },
+  combo() {
+    if (!this.ok()) return; const t = ac.currentTime;
+    for (let i = 0; i < 6; i++) bell(yoNote(5 + i), t + i * .05, .14, .6);
+  },
+  fanfare(stars) {
+    if (!this.ok()) return; const t = ac.currentTime;
+    for (let i = 0; i < 8; i++) bell(yoNote(i, 392), t + i * .09, .16, .7);
+    const end = t + .8;
+    if (stars > 0) [261.6, 392, 523.25, 784].forEach(f => bell(f, end, .14, 2.2));
+    if (stars > 1) for (let i = 0; i < 10; i++) tone(2000 + Math.random() * 2500, end + .1 + i * .07, .2, 'sine', .04);
+  },
+  launch() { if (!this.ok()) return; noise(ac.currentTime, .5, .05, 3000); },
+  boom() {
+    if (!this.ok()) return; const t = ac.currentTime;
+    noise(t, .7, .28, 700, 'lowpass'); tone(90, t, .4, 'sine', .35, 40);
+    for (let i = 0; i < 5; i++) noise(t + .25 + Math.random() * .4, .05, .06, 5000);
+  }
+};
+
+/* ---------- VOICE ---------- */
+const hasTTS = 'speechSynthesis' in window;
+let voices = [], voice = null;
+function voiceScore(v) {
+  const n = v.name; let s = /^ja/i.test(v.lang) ? 100 : 0;
+  if (/premium/i.test(n)) s += 60;
+  if (/enhanced|拡張/i.test(n)) s += 50;
+  if (/neural|natural|online/i.test(n)) s += 45;
+  if (/google/i.test(n)) s += 25;
+  if (/o-?ren|kyoko|otoya|hattori|nanami|keita|ayumi|haruka|mizuki|takumi|kazuha|tomoko/i.test(n)) s += 8;
+  if (/compact|espeak/i.test(n)) s -= 30;
+  if (v.localService === false) s += 3;
+  return s;
+}
+const isHQ = v => v && /premium|enhanced|neural|natural|online|拡張/i.test(v.name);
+function loadVoices() {
+  if (!hasTTS) return updateVoiceUI();
+  voices = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang) || /japan|日本/i.test(v.name)).sort((a, b) => voiceScore(b) - voiceScore(a));
+  voice = voices.find(v => v.name === settings.voice) || voices[0] || null;
+  updateVoiceUI();
+}
+function updateVoiceUI() {
+  const sel = $('#voiceSel'), ai = settings.src in AI_VOICES;
+  document.querySelectorAll('#voicePick .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === settings.src));
+  $('#deviceOpts').hidden = ai;
+  if (!voices.length) {
+    sel.innerHTML = '<option>No Japanese voice found</option>'; sel.disabled = true;
+  } else {
+    sel.disabled = false;
+    sel.innerHTML = voices.map(v => `<option value="${v.name.replace(/"/g, '&quot;')}">${v.name}${isHQ(v) ? '  ★ high quality' : ''}</option>`).join('');
+    sel.value = voice.name;
+  }
+  if (ai) { $('#voiceName').textContent = AI_VOICES[settings.src]; $('#voiceQ').hidden = false; }
+  else if (!voice) { $('#voiceName').textContent = 'No JP voice'; $('#voiceQ').hidden = true; }
+  else { $('#voiceName').textContent = voice.name.replace(/^(Microsoft|Google)\s*/, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/ - Japanese.*$/i, '').trim().slice(0, 22) || 'Voice'; $('#voiceQ').hidden = !isHQ(voice); }
+  const note = $('#voiceNote');
+  if (ai) note.innerHTML = `<b>${AI_VOICES[settings.src]}</b> is an ElevenLabs voice. Every word in the game was recorded ahead of time, so it sounds the same in every browser with no setup.`;
+  else if (!hasTTS) note.innerHTML = '<b>This browser cannot speak.</b> Try Safari, Chrome or Edge to hear the voice.';
+  else if (!voices.length) note.innerHTML = '<b>No Japanese voice is installed.</b> On iPhone or Mac: Settings › Accessibility › Spoken Content › Voices › Japanese, then download <b>O-ren (Premium)</b> or <b>Kyoko (Enhanced)</b>. On Windows: Settings › Time &amp; language › Speech › Add voices › Japanese. Chrome on desktop includes <b>Google 日本語</b>.';
+  else if (!isHQ(voice)) note.innerHTML = 'Want a richer voice? On iPhone or Mac, download <b>O-ren (Premium)</b> or <b>Kyoko (Enhanced)</b> in Settings › Accessibility › Spoken Content › Voices › Japanese. In Edge, pick <b>Nanami Online (Natural)</b>.';
+  else note.innerHTML = `Using <b>${voice.name}</b>, a high-quality voice. よろしく！`;
+}
+if (hasTTS) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices(); let tries = 0; const poll = setInterval(() => { if (voices.length || ++tries > 20) return clearInterval(poll); loadVoices(); }, 250);
+} else updateVoiceUI();
+
+function speak(text, opts = {}) {
+  if (!hasTTS) return Promise.resolve();
+  return new Promise(res => {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; if (voice) u.voice = voice;
+      u.rate = opts.rate || settings.rate; u.pitch = opts.pitch || 1.05; u.volume = 1;
+      let done = false; const fin = () => { if (!done) { done = true; res(); } };
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 4000);
+      if (opts.onstart) u.onstart = opts.onstart;
+      speechSynthesis.speak(u);
+    }, 40);
+  });
+}
+
+/* ---------- ELEVENLABS CLIPS ---------- */
+const clipBytes = {}, clipBufs = {};
+function fetchClip(v, k) {
+  const id = v + '/' + k;
+  if (!clipBytes[id]) clipBytes[id] = fetch(`voice/${id}.mp3`).then(r => { if (!r.ok) throw new Error('missing clip'); return r.arrayBuffer(); });
+  return clipBytes[id];
+}
+async function getClip(v, k) {
+  const id = v + '/' + k;
+  if (!clipBufs[id]) clipBufs[id] = fetchClip(v, k).then(ab => ac.decodeAudioData(ab.slice(0)));
+  try { return await clipBufs[id]; } catch (e) { delete clipBufs[id]; delete clipBytes[id]; throw e; }
+}
+function preload(v) { if (v in AI_VOICES) Object.keys(CLIP_TEXT).forEach(k => fetchClip(v, k).catch(() => {})); }
+let sayToken = 0, curSrc = null;
+function stopVoice() {
+  sayToken++;
+  try { curSrc && curSrc.stop(); } catch (e) {}
+  curSrc = null;
+  if (hasTTS) try { speechSynthesis.cancel(); } catch (e) {}
+}
+// Speak a sequence of lines by key, with the chosen ElevenLabs voice (or the device voice).
+async function say(keys, opts = {}) {
+  stopVoice(); const tok = sayToken, v = settings.src;
+  if (v === 'device' || !actx()) return speak(keys.map(k => CLIP_TEXT[k]).join(''), opts);
+  for (const k of keys) {
+    if (tok !== sayToken) return;
+    let buf;
+    try { buf = await getClip(v, k); } catch (e) { if (tok !== sayToken) return; await speak(CLIP_TEXT[k], opts); continue; }
+    if (tok !== sayToken) return;
+    await new Promise(res => {
+      const s = ac.createBufferSource(); s.buffer = buf; s.connect(voiceGain); s.onended = res; curSrc = s; s.start();
+      setTimeout(res, (buf.duration + .4) * 1000);
+    });
+  }
+}
+preload(settings.src);
+
+/* ---------- FX CANVAS ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, parts = [], running = false, last = 0;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener('resize', resize); resize();
+const PALETTE = COLORS.map(c => c.hex);
+function add(p) { parts.push(p); if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+function burst(x, y, colors, n = 40, power = 1) {
+  if (reduce) n = Math.ceil(n / 4);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = (3 + Math.random() * 7) * power;
+    add({ kind: Math.random() < .35 ? 'petal' : 'conf', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4 * power, g: .22, drag: .965,
+      size: 5 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, color: pick(colors), life: 1, ttl: 70 + Math.random() * 50, sway: Math.random() * 6 });
+  }
+}
+function rain(colors, n = 120) {
+  if (reduce) n = 25;
+  for (let i = 0; i < n; i++) add({ kind: Math.random() < .4 ? 'petal' : 'conf', x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 3,
+    g: .04, drag: .995, size: 6 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .2, color: pick(colors), life: 1, ttl: 200 + Math.random() * 80, sway: Math.random() * 6 });
+}
+function ring(x, y, color) { add({ kind: 'ring', x, y, r: 10, color, life: 1, ttl: 34 }); }
+function floatText(x, y, text, color) { add({ kind: 'text', x, y, vy: -1.4, text, color, life: 1, ttl: 70, g: 0, vx: 0, drag: 1 }); }
+function firework(color) {
+  const x = W * (.15 + Math.random() * .7), ty = H * (.12 + Math.random() * .3);
+  sfx.launch();
+  add({ kind: 'rocket', x, y: H + 10, vx: (Math.random() - .5) * 1.5, vy: -(Math.sqrt(2 * .18 * (H - ty)) ), g: .18, drag: 1, color, life: 1, ttl: 999, trail: [] });
+}
+function explode(x, y, color) {
+  sfx.boom(); const n = reduce ? 20 : 80, alt = pick(PALETTE);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, sp = 2.5 + Math.random() * 4.5;
+    add({ kind: 'spark', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: .05, drag: .975, color: Math.random() < .75 ? color : alt, life: 1, ttl: 70 + Math.random() * 40, px: x, py: y });
+  }
+  ring(x, y, color);
+}
+function drawPetal(s) { cx.beginPath(); cx.moveTo(0, -s); cx.bezierCurveTo(s * .9, -s * .8, s * .8, s * .5, 0, s); cx.bezierCurveTo(-s * .8, s * .5, -s * .9, -s * .8, 0, -s); cx.fill(); }
+function loop(now) {
+  const dt = Math.min(2.5, (now - last) / 16.67); last = now;
+  cx.clearRect(0, 0, W, H);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.life -= dt / p.ttl;
+    if (p.kind === 'rocket') {
+      p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.trail.push([p.x, p.y]); if (p.trail.length > 10) p.trail.shift();
+      cx.strokeStyle = p.color; cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); p.trail.forEach(([a, b], k) => k ? cx.lineTo(a, b) : cx.moveTo(a, b)); cx.stroke();
+      if (p.vy >= -0.5) { parts.splice(i, 1); explode(p.x, p.y, p.color); }
+      continue;
+    }
+    if (p.life <= 0 || p.y > H + 40) { parts.splice(i, 1); continue; }
+    cx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.6));
+    if (p.kind === 'ring') {
+      p.r += 5 * dt; cx.strokeStyle = p.color; cx.lineWidth = 4 * p.life; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.stroke();
+    } else if (p.kind === 'text') {
+      p.y += p.vy * dt; cx.font = '24px "Mochiy Pop One", system-ui, sans-serif'; cx.textAlign = 'center';
+      cx.lineWidth = 5; cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.strokeText(p.text, p.x, p.y); cx.fillStyle = p.color; cx.fillText(p.text, p.x, p.y);
+    } else if (p.kind === 'spark') {
+      p.px = p.x; p.py = p.y; p.vx *= Math.pow(p.drag, dt); p.vy = p.vy * Math.pow(p.drag, dt) + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      cx.strokeStyle = p.color; cx.lineWidth = 2.6; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p.px - p.vx * 2, p.py - p.vy * 2); cx.lineTo(p.x, p.y); cx.stroke();
+    } else {
+      p.vx *= Math.pow(p.drag, dt); p.vy = p.vy * Math.pow(p.drag, dt) + p.g * dt; p.x += (p.vx + Math.sin(now / 300 + p.sway) * .6) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.color;
+      if (p.color.toUpperCase() === '#FFFFFF') { cx.strokeStyle = 'rgba(0,0,0,.25)'; cx.lineWidth = 1; }
+      if (p.kind === 'petal') { drawPetal(p.size); if (p.color.toUpperCase() === '#FFFFFF') cx.stroke(); }
+      else { cx.scale(1, Math.cos(now / 120 + p.sway)); cx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * .66); if (p.color.toUpperCase() === '#FFFFFF') cx.strokeRect(-p.size / 2, -p.size / 3, p.size, p.size * .66); }
+      cx.restore();
+    }
+    cx.globalAlpha = 1;
+  }
+  if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, W, H); }
+}
+const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+function stamp(k, y) {
+  const s = $('#stamp'); s.querySelector('.k').textContent = k; s.querySelector('.y').textContent = y;
+  s.classList.remove('show'); void s.offsetWidth; s.classList.add('show');
+}
+let bannerT;
+function banner(html) { const b = $('#banner'); b.innerHTML = html; b.classList.add('show'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('show'), 1600); }
+function flash(color) { const f = $('#flash'); f.style.setProperty('--c', color); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+
+/* ---------- HOME ---------- */
+const ui = { mode: store.get('mode', 'mix'), level: store.get('level', 'easy') };
+$('#swatchrow').innerHTML = COLORS.map((c, i) => `<span style="--c:${c.hex};--i:${i}"></span>`).join('');
+const SPK = '<svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+$('#dict').innerHTML = COLORS.map(c => `<button class="dcard" data-id="${c.id}" style="--c:${c.hex}" aria-label="${c.romaji}, ${c.en}. Play pronunciation">${SPK}<span class="ink"></span><span class="dword">${wordHTML(c)}</span><span class="dmeta"><b>${c.romaji}</b> · ${c.en}</span><span class="dfact">${c.fact}</span></button>`).join('');
+$('#dict').addEventListener('click', e => {
+  const b = e.target.closest('.dcard'); if (!b) return; const c = BY[b.dataset.id];
+  sfx.tap(); say([c.id]);
+  const [x, y] = center(b.querySelector('.ink')); burst(x, y, [c.hex, c.hex, '#FFD6E5'], 18, .6); ring(x, y, c.hex);
+  b.classList.remove('speaking'); void b.offsetWidth; b.classList.add('speaking');
+});
+function syncChips() {
+  document.querySelectorAll('#modeChips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === ui.mode));
+  document.querySelectorAll('#levelChips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.level === ui.level));
+  const best = store.get(`best:${ui.mode}:${ui.level}`, 0);
+  $('#bestLine').textContent = best ? `Best score in this mode: ${best.toLocaleString()}` : 'No best score yet for this mode.';
+}
+$('#modeChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; ui.mode = b.dataset.mode; store.set('mode', ui.mode); sfx.tap(); syncChips(); });
+$('#levelChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; ui.level = b.dataset.level; store.set('level', ui.level); sfx.tap(); syncChips(); });
+syncChips();
+
+function show(id) { ['home', 'game', 'results'].forEach(s => $('#' + s).hidden = s !== id); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+
+/* ---------- GAME ---------- */
+const G = {};
+const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function buildRound() {
+  const pool = ui.level === 'easy' ? BEGINNER.map(id => BY[id]) : COLORS;
+  const nOpts = ui.level === 'easy' ? 3 : 4;
+  let targets = []; while (targets.length < ROUND) targets = targets.concat(shuffle(pool));
+  targets = targets.slice(0, ROUND);
+  for (let i = 1; i < targets.length; i++) if (targets[i] === targets[i - 1]) { const j = (i + 1) % targets.length; [targets[i], targets[j]] = [targets[j], targets[i]]; }
+  const types = ['listen', 'read', 'name'];
+  return targets.map((t, i) => {
+    const type = ui.mode === 'mix' ? types[(i + Math.floor(Math.random() * 3)) % 3] : ui.mode;
+    const opts = shuffle([t, ...shuffle(pool.filter(c => c !== t)).slice(0, nOpts - 1)]);
+    return { t, type, opts };
+  });
+}
+function startGame() {
+  actx(); Object.assign(G, { qs: buildRound(), i: 0, score: 0, combo: 0, best: 0, correct: 0, missed: [], results: [], locked: false });
+  show('game'); sfx.taiko(); say(['start']);
+  $('#dots').innerHTML = G.qs.map(() => '<span class="dot"></span>').join('');
+  updateHud(); renderQ(1100);
+}
+function updateHud() {
+  $('#score').textContent = G.score.toLocaleString();
+  const m = mult(G.combo), c = $('#combo');
+  c.textContent = G.combo >= 2 ? `${G.combo} れんぞく ×${m}` : `×${m}`; c.classList.toggle('hot', m > 1);
+  document.querySelectorAll('.dot').forEach((d, k) => {
+    d.className = 'dot'; const r = G.results[k];
+    if (r) { d.classList.add(r.ok ? 'ok' : 'miss'); d.style.setProperty('--c', r.c.hex); } else if (k === G.i) d.classList.add('now');
+  });
+}
+const mult = c => c >= 8 ? 4 : c >= 5 ? 3 : c >= 3 ? 2 : 1;
+function renderQ(delay = 250) {
+  const q = G.qs[G.i]; G.locked = false; $('#feedback').innerHTML = '';
+  const P = $('#prompt');
+  if (q.type === 'listen') {
+    P.innerHTML = `<div><div class="label">Tap the color you hear</div><button class="listenbtn" id="replay" aria-label="Play the word again">${SPEAKER}</button><div class="romaji" style="margin-top:14px">Tap the speaker to hear it again</div></div>`;
+    $('#replay').onclick = () => sayQ();
+  } else if (q.type === 'read') {
+    const showKana = ui.level === 'easy' || isKatakana(q.t);
+    P.innerHTML = `<div><div class="label">Which color is this?</div><div class="bigword">${wordHTML(q.t, showKana)}</div>${ui.level === 'easy' ? `<div class="romaji">${q.t.romaji}</div>` : ''}</div>`;
+  } else {
+    P.innerHTML = `<div><div class="label">What is this color in Japanese?</div><div class="blob" style="--c:${q.t.hex}"></div></div>`;
+  }
+  const O = $('#opts'); O.className = 'opts n' + q.opts.length;
+  O.innerHTML = q.opts.map((c, k) => q.type === 'name'
+    ? `<button class="opt wd" data-k="${k}"><span class="key">${k + 1}</span><span><span class="w">${wordHTML(c, ui.level === 'easy')}</span><br><span class="r">${ui.level === 'easy' ? c.romaji : '&nbsp;'}</span></span></button>`
+    : `<button class="opt sw" data-k="${k}" style="--c:${c.hex}" aria-label="Option ${k + 1}"><span class="key">${k + 1}</span></button>`).join('');
+  updateHud();
+  const bar = $('#timebar'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth;
+  G.qStart = performance.now() + delay;
+  setTimeout(() => { if (G.qs[G.i] !== q || G.locked) return; bar.style.transition = `width ${QTIME}ms linear`; bar.style.width = '0%'; G.qStart = performance.now(); }, delay);
+  if (q.type === 'listen') setTimeout(() => { if (G.qs[G.i] === q && !G.locked) sayQ(); }, delay);
+}
+function sayQ() {
+  const q = G.qs[G.i], b = $('#replay');
+  if (b) b.classList.add('talking');
+  say([q.t.id], { rate: settings.rate * .92 }).then(() => b && b.classList.remove('talking'));
+}
+$('#opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) answer(+b.dataset.k); });
+function answer(k) {
+  if (G.locked || $('#game').hidden) return; const q = G.qs[G.i], chosen = q.opts[k]; if (!chosen) return;
+  G.locked = true;
+  const btns = [...document.querySelectorAll('.opt')], btn = btns[k], rightBtn = btns[q.opts.indexOf(q.t)];
+  const bar = $('#timebar'); const w = getComputedStyle(bar).width; bar.style.transition = 'none'; bar.style.width = w;
+  const elapsed = performance.now() - G.qStart, bonus = Math.max(0, Math.round(50 * (1 - elapsed / QTIME)));
+  const [x, y] = center(btn);
+  if (chosen === q.t) {
+    G.combo++; G.best = Math.max(G.best, G.combo); G.correct++;
+    const m = mult(G.combo), pts = (100 + bonus) * m; G.score += pts;
+    G.results[G.i] = { ok: true, c: q.t };
+    btn.classList.add('right'); btns.forEach(b => b !== btn && b.classList.add('dim'));
+    sfx.correct(G.combo);
+    const cols = q.t.id === 'shiro' ? ['#FFFFFF', '#FFD6E5', '#B9C0C9'] : [q.t.hex, q.t.hex, '#FFFFFF', '#FFD6E5'];
+    burst(x, y, cols, 46 + G.combo * 6, 1 + Math.min(G.combo, 6) * .06); ring(x, y, q.t.hex); flash(q.t.hex);
+    floatText(x, y - 30, `+${pts}${m > 1 ? ' ×' + m : ''}`, q.t.id === 'kuro' ? '#FFFFFF' : q.t.hex);
+    const big = G.combo >= 5, pr = pick(big ? PRAISE_BIG : PRAISE);
+    big ? stamp('見事', 'みごと') : stamp('正解', 'せいかい');
+    say(q.type === 'listen' ? [pr[0]] : [q.t.id, pr[0]]);
+    $('#feedback').innerHTML = `${pr[2]} <b lang="ja">${q.t.kanji}</b> (${q.t.romaji}) is <b>${q.t.en}</b>.${bonus > 25 ? ' Speed bonus!' : ''}`;
+    if ([3, 5, 8].includes(G.combo) || (G.combo > 8 && G.combo % 2 === 0)) {
+      setTimeout(() => { sfx.combo(); rain(PALETTE, 90); banner(`${G.combo} れんぞく! Combo ×${mult(G.combo)}`); }, 250);
+    }
+  } else {
+    G.combo = 0; G.results[G.i] = { ok: false, c: q.t }; if (!G.missed.includes(q.t)) G.missed.push(q.t);
+    btn.classList.add('wrong'); rightBtn.classList.add('right'); btns.forEach(b => b !== btn && b !== rightBtn && b.classList.add('dim'));
+    sfx.wrong();
+    say(['wrong', q.t.id]);
+    $('#feedback').innerHTML = q.type === 'name'
+      ? `This color is <b lang="ja">${q.t.kanji}</b> (${q.t.romaji}, ${q.t.en}). You picked ${chosen.romaji}, ${chosen.en}.`
+      : `That was <b>${chosen.en}</b>. <b lang="ja">${q.t.kanji}</b> (${q.t.romaji}) is <b>${q.t.en}</b>.`;
+  }
+  updateHud();
+  G.timer = setTimeout(next, chosen === q.t ? 1500 : 2600);
+}
+function next() { G.i++; if (G.i >= ROUND) finish(); else renderQ(); }
+addEventListener('keydown', e => {
+  if (!$('#settings').hidden) { if (e.key === 'Escape') closeSettings(); return; }
+  if ($('#game').hidden) return;
+  if (/^[1-4]$/.test(e.key)) answer(+e.key - 1);
+  else if (e.key === ' ' && G.qs[G.i]) { e.preventDefault(); if (G.qs[G.i].type === 'listen') sayQ(); else say([G.qs[G.i].t.id]); }
+});
+$('#quitBtn').onclick = () => { clearTimeout(G.timer); G.locked = true; stopVoice(); show('home'); syncChips(); };
+
+/* ---------- RESULTS ---------- */
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
+function finish() {
+  show('results');
+  const stars = G.correct === ROUND ? 3 : G.correct >= 8 ? 2 : G.correct >= 5 ? 1 : 0;
+  const key = `best:${ui.mode}:${ui.level}`, prev = store.get(key, 0), isBest = G.score > prev;
+  if (isBest) store.set(key, G.score);
+  const titles = [['もういちど！', 'Keep practicing, you will get it'], ['いいね！', 'Nice work'], ['よくできました！', 'Very well done'], ['満点！', 'A perfect round']];
+  const [tj, te] = titles[stars];
+  $('#rtitle').innerHTML = `<span lang="ja">${tj}</span><small>${te}${isBest && G.score ? ' · New best score!' : ''}</small>`;
+  $('#rcorrect').textContent = `${G.correct}/${ROUND}`; $('#rcombo').textContent = G.best; $('#rbest').textContent = Math.max(prev, G.score).toLocaleString();
+  $('#stars').innerHTML = STAR + STAR + STAR;
+  const svgs = [...document.querySelectorAll('#stars svg')];
+  svgs.forEach((s, k) => setTimeout(() => { s.classList.add('shown'); if (k < stars) { s.classList.add('on'); sfx.ok() && bell(yoNote(5 + k * 2), ac.currentTime, .2); const [x, y] = center(s); burst(x, y, ['#F2B705', '#FFE07A', '#FFFFFF'], 24, .8); } }, 400 + k * 380));
+  // count-up
+  const el = $('#rscore'), target = G.score, t0 = performance.now();
+  (function tick(now) { const p = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString(); if (p < 1) requestAnimationFrame(tick); })(t0);
+  setTimeout(() => {
+    sfx.fanfare(stars);
+    if (stars >= 1) rain(PALETTE, 80 + stars * 40);
+    if (stars >= 2) { const n = stars === 3 ? 7 : 4; for (let i = 0; i < n; i++) setTimeout(() => firework(pick(PALETTE.filter(h => h !== '#1B1B1F'))), i * 450); }
+    if (stars === 3) setTimeout(() => stamp('満点', 'まんてん'), 600);
+  }, 1500);
+  say(['r' + stars]);
+  $('#reviewWrap').hidden = !G.missed.length;
+  $('#review').innerHTML = G.missed.map(c => `<button data-id="${c.id}" style="--c:${c.hex}"><i></i><span lang="ja">${c.kanji}</span> ${c.romaji} · ${c.en}</button>`).join('');
+}
+$('#review').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = BY[b.dataset.id]; sfx.tap(); say([c.id]); const [x, y] = center(b.querySelector('i')); burst(x, y, [c.hex], 14, .5); });
+$('#againBtn').onclick = startGame;
+$('#backBtn').onclick = () => { show('home'); syncChips(); };
+$('#startBtn').onclick = startGame;
+$('#homeBtn').onclick = () => { if (!$('#game').hidden) $('#quitBtn').click(); else { show('home'); syncChips(); } };
+
+/* ---------- SETTINGS ---------- */
+function openSettings() { $('#settings').hidden = false; $('#rateSel').value = settings.rate; $('#rateVal').textContent = `(${(+settings.rate).toFixed(2)}×)`; $('#sfxToggle').checked = settings.sound; $('#closeSet').focus(); }
+function closeSettings() { $('#settings').hidden = true; $('#voiceBtn').focus(); }
+$('#voiceBtn').onclick = openSettings; $('#closeSet').onclick = closeSettings;
+$('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
+$('#voiceSel').onchange = e => { voice = voices.find(v => v.name === e.target.value) || voice; settings.voice = voice && voice.name; store.set('voice', settings.voice); updateVoiceUI(); speak('こんにちは！ いろを おぼえよう。'); };
+$('#rateSel').oninput = e => { settings.rate = +e.target.value; store.set('rate', settings.rate); $('#rateVal').textContent = `(${settings.rate.toFixed(2)}×)`; };
+$('#testVoice').onclick = () => say(['hello']);
+$('#voicePick').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  settings.src = b.dataset.v; store.set('voiceSrc', settings.src); preload(settings.src); updateVoiceUI(); say(['hello']);
+});
+function syncSound() { $('#soundBtn').setAttribute('aria-label', settings.sound ? 'Sound effects on' : 'Sound effects off'); $('#soundWave').style.opacity = settings.sound ? 1 : .15; $('#sfxToggle').checked = settings.sound; }
+$('#sfxToggle').onchange = e => { settings.sound = e.target.checked; store.set('sound', settings.sound); syncSound(); sfx.tap(); };
+$('#soundBtn').onclick = () => { settings.sound = !settings.sound; store.set('sound', settings.sound); syncSound(); sfx.tap(); };
+syncSound();
+})();
+</script>
+
+</body></html>

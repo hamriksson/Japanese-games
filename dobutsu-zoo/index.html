@@ -1,0 +1,519 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dōbutsu Zoo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* Layout: a picture-book page — big tappable animal cards on sky paper, one game at a time, red hanko stamps as rewards */
+:root {
+  --paper: #e8f3f4;
+  --card: #ffffff;
+  --ink: #1f2b4a;
+  --soft: #5a6684;
+  --sakura: #f49ab4;
+  --sakura-soft: #fde3ea;
+  --matcha: #5f9e4f;
+  --matcha-soft: #e1f0d9;
+  --sun: #ffc93c;
+  --hanko: #d63a2f;
+  --line: #c9dde0;
+  --shadow: 0 4px 0 #c3d6da;
+  --display: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151d33; --card: #222c48; --ink: #eef2fb; --soft: #a9b3cc;
+    --sakura: #f49ab4; --sakura-soft: #4a2c3d; --matcha: #8cc97a; --matcha-soft: #263f2c;
+    --sun: #ffd45e; --hanko: #ff6b5e; --line: #34405f; --shadow: 0 4px 0 #0d1324;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151d33; --card: #222c48; --ink: #eef2fb; --soft: #a9b3cc;
+  --sakura: #f49ab4; --sakura-soft: #4a2c3d; --matcha: #8cc97a; --matcha-soft: #263f2c;
+  --sun: #ffd45e; --hanko: #ff6b5e; --line: #34405f; --shadow: 0 4px 0 #0d1324;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px;
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 {
+  margin: 0; font-family: var(--display); font-weight: 800;
+  font-size: clamp(30px, 6vw, 44px); line-height: 1; letter-spacing: .02em;
+}
+.brand h1 span { color: var(--sakura); }
+.brand p { margin: 0; color: var(--soft); font-weight: 700; }
+.score {
+  display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800;
+  background: var(--card); border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.mini-hanko {
+  width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--hanko); color: var(--hanko);
+  display: grid; place-items: center; font-size: 13px; transform: rotate(-12deg);
+}
+
+nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+nav button {
+  font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--ink);
+  background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 10px 8px;
+  box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transition: transform .1s;
+}
+nav button .ic { font-family: var(--emoji); font-size: 28px; line-height: 1.1; }
+nav button small { font-family: var(--body); font-weight: 700; color: var(--soft); font-size: 13px; }
+nav button[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: #1f2b4a; }
+nav button[aria-selected="true"] small { color: #1f2b4a; }
+nav button:active, .choice:active, .card:active, .big-btn:active { transform: translateY(3px); box-shadow: none; }
+button:focus-visible { outline: 3px solid var(--sakura); outline-offset: 3px; }
+
+.hint { margin: 0; color: var(--soft); font-weight: 700; text-align: center; }
+.voice-note { background: var(--sakura-soft); border-radius: 14px; padding: 10px 14px; font-size: 15px; text-align: center; }
+
+/* picture book */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.card {
+  position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 22px;
+  box-shadow: var(--shadow); padding: 14px 8px 12px; cursor: pointer; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit;
+  transition: transform .1s;
+}
+.card .emo { font-family: var(--emoji); font-size: 58px; line-height: 1.15; }
+.card .kana { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.2; }
+.card .roma { font-weight: 700; color: var(--soft); font-size: 15px; }
+.card .en { font-size: 13px; color: var(--soft); }
+.card.playing { border-color: var(--sakura); }
+.card.playing .emo { animation: hop .5s ease; }
+.card .stamp {
+  position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%;
+  border: 2.5px solid var(--hanko); color: var(--hanko); font-family: var(--display); font-weight: 800;
+  font-size: 11px; line-height: 1; display: grid; place-items: center; transform: rotate(14deg); opacity: .9;
+}
+.bubble {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--sun); color: #1f2b4a; font-family: var(--display); font-weight: 800; font-size: 15px;
+  border-radius: 999px; padding: 2px 12px; white-space: nowrap; pointer-events: none;
+  animation: pop .25s ease;
+}
+
+/* games */
+.stage {
+  background: var(--card); border: 2px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+  padding: 22px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+}
+.progress { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.progress i {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center;
+  font-style: normal; font-size: 13px; color: #fff; font-family: var(--display); font-weight: 800;
+}
+.progress i.ok { background: var(--matcha); border-color: var(--matcha); }
+.progress i.now { border-color: var(--sun); border-width: 3px; }
+.ask { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(22px, 5vw, 30px); text-wrap: balance; }
+.ask .q { color: var(--sakura); }
+.ask small { display: block; font-family: var(--body); font-size: 16px; color: var(--soft); font-weight: 700; }
+.big-btn {
+  font-family: var(--display); font-weight: 800; font-size: 20px; color: #1f2b4a; background: var(--sun);
+  border: 0; border-radius: 999px; padding: 12px 26px; cursor: pointer; box-shadow: 0 4px 0 #d9a313;
+  display: inline-flex; align-items: center; gap: 10px; transition: transform .1s;
+}
+.big-btn .ic { font-family: var(--emoji); font-size: 26px; }
+.big-btn.secondary { background: var(--sakura-soft); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 640px; }
+.choice {
+  position: relative; background: var(--paper); border: 3px solid var(--line); border-radius: 22px; cursor: pointer;
+  padding: 14px 6px; color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: var(--shadow); transition: transform .1s, background .2s; min-width: 0;
+}
+.choice .emo { font-family: var(--emoji); font-size: clamp(54px, 15vw, 84px); line-height: 1.1; }
+.choice .kana { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 6vw, 32px); line-height: 1.2; }
+.choice .roma { font-weight: 700; color: var(--soft); font-size: 15px; }
+.choice.right { background: var(--matcha-soft); border-color: var(--matcha); }
+.choice.wrong { opacity: .4; animation: shake .4s ease; }
+.choice:disabled { cursor: default; }
+.hero-animal { font-family: var(--emoji); font-size: clamp(110px, 30vw, 160px); line-height: 1.05; animation: hop .6s ease; }
+.cheer { min-height: 34px; margin: 0; font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--matcha); }
+
+.hanko {
+  width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--hanko); color: var(--hanko);
+  display: grid; place-items: center; transform: rotate(-10deg); font-family: var(--display); font-weight: 800;
+  font-size: 22px; line-height: 1.15; animation: stampIn .45s cubic-bezier(.3,1.6,.5,1);
+}
+.hanko span { display: block; }
+.result-stars { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.petal {
+  position: fixed; top: -30px; width: 16px; height: 12px; background: var(--sakura);
+  border-radius: 12px 0 12px 0; pointer-events: none; z-index: 50; animation: fall linear forwards;
+}
+.voice-panel { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 10px 14px; }
+.voice-panel summary { cursor: pointer; font-family: var(--display); font-weight: 800; list-style-position: inside; }
+.voice-panel .vrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.voice-panel select, .voice-panel .vbtn { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px; min-width: 0; max-width: 100%; }
+.voice-panel .vbtn { cursor: pointer; font-weight: 700; }
+.voice-panel .vbtn[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: #1f2b4a; }
+.voice-panel p { margin: 10px 0 0; color: var(--soft); font-size: 14px; max-width: 70ch; }
+footer { text-align: center; color: var(--soft); font-size: 14px; }
+footer button { font: inherit; color: var(--soft); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+@keyframes hop { 0%,100% { transform: translateY(0) } 40% { transform: translateY(-16px) scale(1.06) } }
+@keyframes pop { from { transform: translateX(-50%) scale(.4) } to { transform: translateX(-50%) scale(1) } }
+@keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+@keyframes stampIn { from { transform: rotate(-10deg) scale(2.2); opacity: 0 } to { transform: rotate(-10deg) scale(1); opacity: 1 } }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .petal { display: none; }
+}
+@media (max-width: 460px) {
+  nav button { font-size: 15px; }
+  .choices { gap: 8px; }
+  .choice .roma { font-size: 13px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>どうぶつ<span>えん</span></h1>
+      <p>Dōbutsu-en · the animal zoo</p>
+    </div>
+    <div class="score" title="Stamps collected">
+      <span class="mini-hanko">◎</span>
+      <span id="stampCount">0</span>&nbsp;stamps
+    </div>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" id="tab-book" data-view="book" aria-selected="true"><span class="ic">📖</span>ずかん<small>Picture book</small></button>
+    <button role="tab" id="tab-listen" data-view="listen" aria-selected="false"><span class="ic">👂</span>きいて<small>Listen &amp; find</small></button>
+    <button role="tab" id="tab-name" data-view="name" aria-selected="false"><span class="ic">💬</span>なまえ<small>Who is it?</small></button>
+  </nav>
+
+  <p class="voice-note" id="voiceNote" hidden>This device has no Japanese voice installed, so the sounds may come out in an English accent. The romaji spelling under each word shows how to say it.</p>
+
+  <details class="voice-panel" id="voicePanel">
+    <summary>🔊 Voice settings <span style="font-weight:500;color:var(--soft)">(for grown-ups)</span></summary>
+    <div class="vrow">
+      <label for="voiceSelect">Voice</label>
+      <select id="voiceSelect"></select>
+      <button type="button" class="vbtn" id="voiceTest">▶ Test</button>
+    </div>
+    <div class="vrow" role="group" aria-label="Speed">
+      <span>Speed</span>
+      <button type="button" class="vbtn" id="speedNormal" aria-pressed="true">Normal</button>
+      <button type="button" class="vbtn" id="speedSlow" aria-pressed="false">Slow</button>
+    </div>
+    <p>The voice comes from your device, and voices marked ★ usually sound the most natural. For a much better voice: on iPhone or iPad, go to Settings › Accessibility › Spoken Content › Voices › Japanese and download an Enhanced or Premium voice. On a Mac it's in System Settings › Accessibility › Spoken Content. Microsoft Edge has very natural Japanese voices built in (Nanami, Keita). Reload this page after installing a voice.</p>
+  </details>
+
+  <main id="view"></main>
+
+  <footer>Turn the sound on! Every name is spoken in Japanese. · <button id="resetBtn" type="button">Clear stamps</button><span id="resetConfirm" hidden> Are you sure? <button id="resetYes" type="button">Yes, clear</button> <button id="resetNo" type="button">Keep them</button></span></footer>
+</div>
+
+<script>
+const ANIMALS = [
+  { e:"🐶", k:"いぬ", r:"inu", en:"dog", s:"ワンワン", sr:"wan wan" },
+  { e:"🐱", k:"ねこ", r:"neko", en:"cat", s:"ニャー", sr:"nyaa" },
+  { e:"🐰", k:"うさぎ", r:"usagi", en:"rabbit", s:"ぴょんぴょん", sr:"pyon pyon" },
+  { e:"🐵", k:"さる", r:"saru", en:"monkey", s:"キーキー", sr:"kii kii" },
+  { e:"🐘", k:"ぞう", r:"zō", en:"elephant", s:"パオーン", sr:"paoon" },
+  { e:"🐻", k:"くま", r:"kuma", en:"bear", s:"ガオー", sr:"gaoo" },
+  { e:"🐦", k:"とり", r:"tori", en:"bird", s:"ピヨピヨ", sr:"piyo piyo" },
+  { e:"🐟", k:"さかな", r:"sakana", en:"fish", s:"ぷくぷく", sr:"puku puku" },
+  { e:"🐴", k:"うま", r:"uma", en:"horse", s:"ヒヒーン", sr:"hihiin" },
+  { e:"🐮", k:"うし", r:"ushi", en:"cow", s:"モー", sr:"moo" },
+  { e:"🐷", k:"ぶた", r:"buta", en:"pig", s:"ブーブー", sr:"buu buu" },
+  { e:"🐭", k:"ねずみ", r:"nezumi", en:"mouse", s:"チューチュー", sr:"chuu chuu" },
+  { e:"🐸", k:"かえる", r:"kaeru", en:"frog", s:"ケロケロ", sr:"kero kero" },
+  { e:"🐍", k:"へび", r:"hebi", en:"snake", s:"ニョロニョロ", sr:"nyoro nyoro" },
+  { e:"🦒", k:"きりん", r:"kirin", en:"giraffe", s:"もぐもぐ", sr:"mogu mogu" },
+  { e:"🦁", k:"ライオン", r:"raion", en:"lion", s:"ガオー", sr:"gaoo" },
+  { e:"🐼", k:"パンダ", r:"panda", en:"panda", s:"ごろごろ", sr:"goro goro" },
+  { e:"🐧", k:"ペンギン", r:"pengin", en:"penguin", s:"ペタペタ", sr:"peta peta" },
+  { e:"🐙", k:"たこ", r:"tako", en:"octopus", s:"くねくね", sr:"kune kune" },
+  { e:"🐢", k:"かめ", r:"kame", en:"turtle", s:"のそのそ", sr:"noso noso" },
+  { e:"🐑", k:"ひつじ", r:"hitsuji", en:"sheep", s:"メーメー", sr:"mee mee" },
+  { e:"🦊", k:"きつね", r:"kitsune", en:"fox", s:"コンコン", sr:"kon kon" },
+  { e:"🐯", k:"とら", r:"tora", en:"tiger", s:"ガルル", sr:"garuru" },
+  { e:"🐳", k:"くじら", r:"kujira", en:"whale", s:"ザブーン", sr:"zabuun" },
+];
+const ROUNDS = 8;
+const CHEERS = [["すごい！","sugoi! amazing!"],["やったね！","yatta ne! you did it!"],["せいかい！","seikai! correct!"],["じょうず！","jōzu! so good!"]];
+
+/* ---------- storage (stamps per animal) ---------- */
+let stamps = {};
+try { stamps = JSON.parse(localStorage.getItem("dobutsu-stamps") || "{}") || {}; } catch (e) { stamps = {}; }
+function saveStamps() { try { localStorage.setItem("dobutsu-stamps", JSON.stringify(stamps)); } catch (e) {} updateCount(); }
+function updateCount() { document.getElementById("stampCount").textContent = Object.values(stamps).reduce((a, b) => a + b, 0); }
+
+/* ---------- speech ---------- */
+const synth = window.speechSynthesis;
+let jaVoice = null, jaVoices = [];
+let slow = false;
+const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+slow = load("dobutsu-slow") === "1";
+/* Higher score = more natural-sounding. Neural/cloud voices beat the old compact ones. */
+function voiceScore(v) {
+  const n = v.name;
+  let s = 0;
+  if (/natural|neural/i.test(n)) s += 100;
+  if (/online/i.test(n)) s += 80;
+  if (/premium/i.test(n)) s += 90;
+  if (/enhanced|拡張/i.test(n)) s += 70;
+  if (/google/i.test(n)) s += 60;
+  if (/nanami|keita|aoi|mayu|naoki|shiori|daichi/i.test(n)) s += 30;
+  if (/kyoko|otoya|o-ren|hattori/i.test(n)) s += 15;
+  if (/haruka|ayumi|ichiro|sayaka/i.test(n)) s += 5;
+  if (/eloquence|grandma|grandpa|rocko|shelley|sandy|flo|reed|eddy/i.test(n)) s -= 50;
+  return s;
+}
+function pickVoice() {
+  if (!synth) return;
+  const vs = synth.getVoices();
+  jaVoices = vs.filter(v => /^ja/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
+  const saved = load("dobutsu-voice");
+  jaVoice = jaVoices.find(v => v.name === saved) || jaVoices[0] || null;
+  document.getElementById("voiceNote").hidden = !(vs.length && !jaVoice);
+  const sel = document.getElementById("voiceSelect");
+  sel.innerHTML = "";
+  if (!jaVoices.length) { sel.appendChild(new Option("No Japanese voice found", "")); sel.disabled = true; return; }
+  sel.disabled = false;
+  jaVoices.forEach(v => sel.appendChild(new Option((voiceScore(v) >= 60 ? "★ " : "") + v.name.replace(/^Microsoft\s+/, "").replace(/\s*-\s*Japanese.*$/i, ""), v.name)));
+  sel.value = jaVoice.name;
+}
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+function say(texts) {
+  if (!synth) return;
+  synth.cancel();
+  [].concat(texts).forEach(t => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "ja-JP";
+    u.rate = slow ? 0.7 : 0.92;
+    u.pitch = 1;
+    if (jaVoice) u.voice = jaVoice;
+    synth.speak(u);
+  });
+}
+document.getElementById("voiceSelect").addEventListener("change", e => {
+  jaVoice = jaVoices.find(v => v.name === e.target.value) || jaVoice;
+  if (jaVoice) store("dobutsu-voice", jaVoice.name);
+  say(["いぬ", "ワンワン"]);
+});
+document.getElementById("voiceTest").addEventListener("click", () => say(["ねこ", "ニャー", "すごい！"]));
+function setSpeed(s) {
+  slow = s; store("dobutsu-slow", s ? "1" : "0");
+  document.getElementById("speedSlow").setAttribute("aria-pressed", s);
+  document.getElementById("speedNormal").setAttribute("aria-pressed", !s);
+}
+document.getElementById("speedNormal").addEventListener("click", () => { setSpeed(false); say("うさぎ"); });
+document.getElementById("speedSlow").addEventListener("click", () => { setSpeed(true); say("うさぎ"); });
+setSpeed(slow);
+
+/* ---------- helpers ---------- */
+const view = document.getElementById("view");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+function petals(n = 28) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < n; i++) {
+    const p = el("div", "petal");
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    p.style.animationDuration = 1.8 + Math.random() * 1.6 + "s";
+    p.style.animationDelay = Math.random() * .5 + "s";
+    if (i % 3 === 0) p.style.background = "var(--sun)";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 4200);
+  }
+}
+let timers = [];
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+/* ---------- picture book ---------- */
+function renderBook() {
+  view.innerHTML = "";
+  view.appendChild(el("p", "hint", "Tap an animal to hear its name and the sound it makes in Japanese."));
+  const grid = el("div", "grid");
+  grid.style.marginTop = "14px";
+  ANIMALS.forEach(a => {
+    const c = el("button", "card");
+    c.type = "button";
+    c.setAttribute("aria-label", `${a.en}: ${a.k}, ${a.r}`);
+    c.innerHTML = `<span class="emo">${a.e}</span><span class="kana">${a.k}</span><span class="roma">${a.r}</span><span class="en">${a.en}</span>` +
+      (stamps[a.r] ? `<span class="stamp" title="Found ${stamps[a.r]}×">よく<br>でき</span>` : "");
+    c.addEventListener("click", () => {
+      document.querySelectorAll(".card.playing").forEach(x => { x.classList.remove("playing"); x.querySelector(".bubble")?.remove(); });
+      void c.offsetWidth;
+      c.classList.add("playing");
+      const b = el("span", "bubble", `${a.s} <small>${a.sr}</small>`);
+      c.appendChild(b);
+      say([a.k, a.s]);
+    });
+    grid.appendChild(c);
+  });
+  view.appendChild(grid);
+}
+
+/* ---------- quiz engine (shared by both games) ---------- */
+function startGame(mode) {
+  clearTimers();
+  const targets = shuffle(ANIMALS).slice(0, ROUNDS);
+  const results = [];
+  let i = 0;
+
+  function progressBar() {
+    const p = el("div", "progress");
+    for (let n = 0; n < ROUNDS; n++) {
+      const d = el("i", n < results.length ? (results[n] ? "ok" : "") : n === i ? "now" : "", n < results.length && results[n] ? "★" : "");
+      p.appendChild(d);
+    }
+    return p;
+  }
+
+  function round() {
+    clearTimers();
+    const t = targets[i];
+    const options = shuffle([t, ...shuffle(ANIMALS.filter(a => a !== t)).slice(0, 2)]);
+    let firstTry = true, done = false;
+
+    view.innerHTML = "";
+    const stage = el("section", "stage");
+    stage.appendChild(progressBar());
+
+    if (mode === "listen") {
+      stage.appendChild(el("p", "ask", `Which one is <span class="q">“${t.k}”</span>?<small>${t.r} · listen, then tap the animal</small>`));
+      const again = el("button", "big-btn", `<span class="ic">🔊</span>もういちど · again`);
+      again.type = "button";
+      again.addEventListener("click", () => say(t.k));
+      stage.appendChild(again);
+    } else {
+      stage.appendChild(el("div", "hero-animal", t.e));
+      stage.appendChild(el("p", "ask", `What is this animal called?<small>tap a word to hear it</small>`));
+    }
+
+    const box = el("div", "choices");
+    options.forEach(o => {
+      const b = el("button", "choice");
+      b.type = "button";
+      b.innerHTML = mode === "listen"
+        ? `<span class="emo">${o.e}</span>`
+        : `<span class="kana">${o.k}</span><span class="roma">${o.r}</span>`;
+      b.setAttribute("aria-label", mode === "listen" ? o.en : o.r);
+      b.addEventListener("click", () => {
+        if (done) return;
+        if (o === t) {
+          done = true;
+          b.classList.add("right");
+          if (mode === "listen") b.insertAdjacentHTML("beforeend", `<span class="kana">${t.k}</span><span class="roma">${t.r}</span>`);
+          box.querySelectorAll(".choice").forEach(x => x.disabled = true);
+          const [jp, en] = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+          cheer.innerHTML = `${jp} <small style="font-size:16px;color:var(--soft)">${en}</small>`;
+          say([t.k, jp]);
+          petals(firstTry ? 30 : 12);
+          if (firstTry) { stamps[t.r] = (stamps[t.r] || 0) + 1; saveStamps(); }
+          results.push(firstTry);
+          later(() => { i++; i < ROUNDS ? round() : finish(); }, 2400);
+        } else {
+          firstTry = false;
+          b.classList.add("wrong");
+          b.disabled = true;
+          if (mode === "listen") say(["ちがうよ", t.k]); else say([o.k, "ちがうよ"]);
+          cheer.innerHTML = `<span style="color:var(--soft)">ちがうよ · chigau yo · try again!</span>`;
+        }
+      });
+      box.appendChild(b);
+    });
+    stage.appendChild(box);
+    const cheer = el("p", "cheer");
+    stage.appendChild(cheer);
+    view.appendChild(stage);
+
+    if (mode === "listen") later(() => say(t.k), 350);
+  }
+
+  function finish() {
+    const score = results.filter(Boolean).length;
+    view.innerHTML = "";
+    const stage = el("section", "stage");
+    stage.appendChild(progressBar());
+    const big = score >= ROUNDS - 2;
+    stage.appendChild(el("div", "hanko", big ? `<div><span>よく</span><span>できました</span></div>` : `<div><span>がんばり</span><span>ました</span></div>`));
+    stage.appendChild(el("p", "result-stars", `★ ${score} / ${ROUNDS}`));
+    stage.appendChild(el("p", "hint", big ? "Yoku dekimashita — very well done!" : "Ganbarimashita — great effort! Play again to earn more stamps."));
+    const row = el("div", "row");
+    const again = el("button", "big-btn", `<span class="ic">🔁</span>もういっかい · play again`);
+    again.type = "button"; again.addEventListener("click", () => startGame(mode));
+    const book = el("button", "big-btn secondary", `<span class="ic">📖</span>See my stamps`);
+    book.type = "button"; book.addEventListener("click", () => show("book"));
+    row.append(again, book);
+    stage.appendChild(row);
+    view.appendChild(stage);
+    say(big ? "よくできました" : "がんばりました");
+    petals(big ? 60 : 20);
+  }
+
+  round();
+}
+
+function renderIntro(mode) {
+  clearTimers();
+  view.innerHTML = "";
+  const stage = el("section", "stage");
+  const listen = mode === "listen";
+  stage.appendChild(el("div", "hero-animal", listen ? "👂" : "💬"));
+  stage.appendChild(el("p", "ask", listen
+    ? `Listen &amp; find<small>Hear a Japanese animal name, then tap the right animal. ${ROUNDS} animals per game.</small>`
+    : `Who is it?<small>See an animal and pick its Japanese name. Tap words to hear them. ${ROUNDS} animals per game.</small>`));
+  const go = el("button", "big-btn", `<span class="ic">▶️</span>はじめ！ · start`);
+  go.type = "button";
+  go.addEventListener("click", () => { say("はじめ"); startGame(mode); });
+  stage.appendChild(go);
+  stage.appendChild(el("p", "hint", "Each animal you get right on the first try earns a red よくできました stamp in the picture book."));
+  view.appendChild(stage);
+}
+
+/* ---------- navigation ---------- */
+function show(v) {
+  clearTimers();
+  synth && synth.cancel();
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === v));
+  if (v === "book") renderBook(); else renderIntro(v);
+}
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+
+const resetBtn = document.getElementById("resetBtn"), resetConfirm = document.getElementById("resetConfirm");
+resetBtn.addEventListener("click", () => { resetConfirm.hidden = false; resetBtn.hidden = true; });
+document.getElementById("resetNo").addEventListener("click", () => { resetConfirm.hidden = true; resetBtn.hidden = false; });
+document.getElementById("resetYes").addEventListener("click", () => {
+  stamps = {}; saveStamps(); resetConfirm.hidden = true; resetBtn.hidden = false;
+  if (document.getElementById("tab-book").getAttribute("aria-selected") === "true") renderBook();
+});
+
+updateCount();
+show("book");
+</script>
+
+</body></html>
