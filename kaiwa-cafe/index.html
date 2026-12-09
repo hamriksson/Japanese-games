@@ -192,8 +192,8 @@ h2.sec{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(-
     <p class="intro-text">Five people are waiting at the café. Before you sit down, fill in your <b>めいし (meishi)</b>, your business card. Everyone will ask about it, so your answers need to match it.</p>
     <div class="meishi" id="card-preview"></div>
     <div class="setup-panel">
-      <div class="field"><label for="in-name">Your name <span class="ja">なまえ</span></label><input id="in-name" maxlength="16" value="Ai" autocomplete="off"></div>
-      <div class="field"><label for="in-age">Your age <span class="ja">なんさい？</span></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="in-age" type="number" min="1" max="99" value="7" inputmode="numeric" style="max-width:110px"><span id="age-read"></span></div></div>
+      <div class="field"><label for="in-name">Your name <span class="ja">なまえ</span></label><input id="in-name" maxlength="16" value="Emi" autocomplete="off"></div>
+      <div class="field"><label for="in-age">Your age <span class="ja">なんさい？</span></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="in-age" type="number" min="1" max="99" value="21" inputmode="numeric" style="max-width:110px"><span id="age-read"></span></div></div>
       <div class="field"><div class="flabel">Where you're from <span class="ja">どこから？</span></div><div class="chips" id="ch-country"></div></div>
       <div class="field"><div class="flabel">Your hobby <span class="ja">しゅみ</span></div><div class="chips" id="ch-hobby"></div></div>
       <div class="field"><div class="flabel">Favorite color <span class="ja">すきな いろ</span></div><div class="chips" id="ch-color"></div></div>
@@ -312,7 +312,7 @@ function avatar(n,size){
 }
 
 /* ---------- profile / setup ---------- */
-let S={name:'Ai',age:7,c:1,h:0,k:4,score:0,conv:0,stars:[],facts:[],mistakes:0,firstTries:0,turns:0};
+let S={name:'Emi',age:21,c:1,h:0,k:4,score:0,conv:0,stars:[],facts:[],mistakes:0,firstTries:0,turns:0};
 const AU=['','いっ','に','さん','よん','ご','ろく','なな','はっ','きゅう'],AUR=['','is','ni','san','yon','go','roku','nana','has','kyuu'];
 const AT=['','じゅう','にじゅう','さんじゅう','よんじゅう','ごじゅう','ろくじゅう','ななじゅう','はちじゅう','きゅうじゅう'],ATR=['','juu','nijuu','sanjuu','yonjuu','gojuu','rokujuu','nanajuu','hachijuu','kyuujuu'];
 function ageWord(n){
